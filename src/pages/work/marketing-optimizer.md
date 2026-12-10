@@ -1,42 +1,47 @@
 ---
 layout: ../../layouts/CaseStudy.astro
 order: 3
-title: Telling a Fortune 500 company where to spend its marketing budget
+title: Helping a Fortune 500 company decide where to spend on marketing
 short: Marketing investment optimizer
 company: BRIDGEi2i
 period: 2018 to 2022
-summary: Optimisation and simulation modules inside a marketing investment tool for a Fortune 500 B2B client, plus the marketing mix model that showed leadership what their spend was actually buying.
-role: Defined and built the optimisation modules
-team: Engineering, design and QA, plus 3 cross-functional counterparts on the MMM
+summary: The optimisation and simulation engine inside an online marketing investment tool for a Fortune 500 B2B tech client, built on the marketing mix model I had developed for them.
+role: Developed and co-led the optimisation and simulation algorithms
+team: Marketing, retail, engineering, QA and design across India, France and Germany
 tags: [Optimisation, Simulation, Marketing mix modelling]
 metrics:
-  - { value: "~6%", label: "Higher marketing profit" }
-  - { value: "2x", label: "Faster budget decisions" }
-  - { value: "$20M+", label: "Annual spend justified" }
+  - { value: "~6%", label: "Estimated marketing profit uplift" }
+  - { value: "60 → 30 min", label: "Decision time per scenario" }
+  - { value: "70s → 40s", label: "Algorithm run time" }
 ---
 
-<!-- TODO(Anirudh): fill from the Experience Bank. -->
+<!-- TODO(Anirudh): interview gaps: the objective function and constraints; how the ~6% was estimated. -->
 
 ## The problem
 
-The client's country leaders had to split a large marketing budget across channels and markets with little evidence of what each dollar returned. Decisions were slow and hard to defend.
+The client's marketing planners needed to optimise spend across channels and simulate the revenue impact of their current plan against alternatives. Each scenario took about an hour, so they could only compare a few before committing.
 
 ## My role
 
-I defined the product specs for the budget optimisation and simulation modules and developed the algorithms behind them, partnering with engineering, design and QA so the tool and the maths worked together.
+I developed and co-led the budget optimisation and simulation algorithms that sit at the core of the tool. Engineering, design and QA built the product around them, across teams in India, France and Germany.
 
 ## What we built
 
-- **An optimiser** that recommends how to allocate budget to maximise profit.
-- **A simulator** that lets leaders try "what if" scenarios before committing.
-- **A marketing mix model**, built with three cross-functional counterparts, that measured how much of sales marketing was really driving. I presented the insights to leadership.
+- **A simulator** that projects revenue for any spend plan, using saturation curves from the marketing mix model.
+- **An optimiser** that recommends how to reallocate spend for the best return.
+- Earlier, the **marketing mix model** itself, whose insights I presented to the Germany and France country heads, helping justify **$20M+** in spend.
 
-<!-- TODO(Anirudh): key decisions and trade-offs, e.g. which constraints mattered to leaders, how you made the model's output trustworthy to them. -->
+## Key decisions
+
+- **Speed over elegance.** I persuaded managers and retail counterparts to simplify the algorithm logic, cutting a run from ~70 to ~40 seconds so planners could try scenarios interactively.
+- **Earn trust before asking for adoption.** I walked client users through how the model reached its answers, and joined trial runs with engineering, design and QA.
+
+## How we measured it
+
+Decision time per scenario, algorithm run time, and the estimated profit uplift from reallocating spend.
 
 ## Outcome
 
-- Marketing profit up **~6%** for the client.
-- Decision-making time **halved**.
-- The marketing mix insights helped justify **$20M+** of annual marketing spend.
-
-<!-- TODO(Anirudh): add a '## What I would do next' section with one or two honest reflections. -->
+- Decision time per scenario cut from **~60 to ~30 minutes**.
+- An estimated **~6%** marketing profit uplift from spend optimisation alone.
+- Algorithm run time down from **~70 to ~40 seconds**.

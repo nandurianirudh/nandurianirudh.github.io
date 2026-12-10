@@ -1,47 +1,51 @@
 ---
 layout: ../../layouts/CaseStudy.astro
 order: 2
-title: Helping customers pick the right product, faster
-short: Recommendation engine and AI chatbot
+title: Helping customers upgrade, from 9 options to the right 3
+short: Recommendation engine and RAG chatbot
 company: Accenture
 period: 2022 to 2024
-summary: A recommendation engine and an AI chatbot that help an enterprise client's customers choose from a large product range, plus the signals that nudged them toward newer ones.
-role: Owned the recommender; delivered the chatbot
-team: Design, engineering and data science
-tags: [Recommender systems, AI chatbot, Product adoption]
+summary: Recommendation algorithms, an upgrade risk score and a RAG chatbot that help a Fortune 100 tech client's customers move off ageing products, plus the PoCs that turned it into a funded project.
+role: Owned the recommender; defined and built the chatbot
+team: Client stakeholders, design and engineering
+tags: [Recommender systems, RAG, OpenAI API, Forecasting]
 metrics:
   - { value: "~65%", label: "Less time to choose a product" }
-  - { value: "~85%", label: "Faster recommendations via chatbot" }
-  - { value: "~20%", label: "Higher adoption of newer products" }
+  - { value: "25s → 4s", label: "Time to a recommendation via chatbot" }
+  - { value: "$0.4M", label: "Funded project from 4+ PoCs" }
 ---
 
-<!-- TODO(Anirudh): fill from the Experience Bank. Confirm whether the chatbot used retrieval-augmented generation (RAG) before saying so here. -->
+<!-- TODO(Anirudh): interview gaps: how chatbot answer quality was checked and hallucinations handled; why RAG over fine-tuning; how the risk score was weighted; whether the ~20% adoption rise is relative or percentage points. -->
 
 ## The problem
 
-Customers had to choose between many similar products, and picking the right one took a long time. Newer products were slow to be adopted even where they were the better fit.
+The client wanted customers on ageing products to move to newer ones, with sustainability in mind. About 40% of the installed products were more than 10 years past their last support date. Customers faced around nine candidate products and a multi-step selection flow, so the upgrade decision was slow.
 
 ## My role
 
-I owned the development of the recommendation algorithm and delivered an AI chatbot on top of it, working with design and engineering to make sure the finished product met the criteria we had agreed up front.
+I pioneered and owned the recommender algorithms and led the proofs of concept. For the chatbot, I defined the requirements and built it myself. Design and engineering built the final tool around this work.
 
 ## What we built
 
-- **A recommendation engine** that shortlists the products that fit a customer's needs.
-- **An AI chatbot** that gives those recommendations conversationally, so customers get an answer in one exchange.
-- **A risk framework** using signals such as warranty and vulnerability data, to show when moving to a newer product makes sense.
-- Alongside it, an ML model (~90% accuracy) that predicts switch user count to find power savings, in support of the client's ESG goals.
+- **Two recommendation algorithms**: one based on product specifications, one combining a customer's feature preferences with specifications.
+- **A risk score per product group**, using vulnerability, device failure and services data, to give customers a concrete reason to upgrade.
+- **A usage forecast** (~90% accurate) that finds windows to shut down or hibernate devices for power savings, supporting the client's ESG goals.
+- **A RAG chatbot** in Python on the OpenAI API. It retrieves product specs and the recommendation engine's own output, then answers in one conversational step instead of a multi-step form.
 
-<!-- TODO(Anirudh): key decisions and trade-offs, e.g. how you defined a "good" recommendation, how quality was evaluated, what you chose not to build. -->
+## Key decisions
 
-## Getting it funded
+- **Ground the chatbot in our own engine.** Retrieval over real specs and recommendations, rather than a free-form LLM, kept every answer tied to products that actually exist.
+- **One step, not a form.** Customers describe what they need once and get criteria-based recommendations back.
+- **Give a reason to move.** The risk score turned "you should upgrade" into "here is your exposure if you don't."
+- **Win sponsorship before building.** I built 4+ PoCs and pitched them to the client's VP, which turned them into a funded project.
 
-I turned 4+ proofs of concept into about **$0.4M** of project work by building them out and securing a VP's endorsement.
+## How we measured it
+
+Shortlist size and the time customers took to choose; forecast accuracy; adoption of newer products from a client survey; and, for the chatbot, the user's time to get a recommendation.
 
 ## Outcome
 
-- Product selection time down **~65%**.
-- Recommendation response time down **~85%** with the chatbot.
-- Adoption of newer products up **~20%**.
-
-<!-- TODO(Anirudh): add a '## What I would do next' section with one or two honest reflections. -->
+- Shortlist cut from **9 products to 3**, and selection time down **~65%**.
+- Time to a recommendation down from **~25 seconds to ~4** with the chatbot.
+- A reported **~20%** rise in adoption of newer products.
+- **4+ PoCs** became a **$0.4M** funded project.

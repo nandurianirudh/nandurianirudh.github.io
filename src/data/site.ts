@@ -12,7 +12,7 @@ export const person = {
   location: 'Hyderabad, India',
   resumes: {
     pm: '/resume/Anirudh_Nanduri_AI_PM_Resume.pdf',
-    analytics: '/resume/Anirudh_Nanduri_Analytics_Resume.pdf',
+    // TODO(Anirudh): add an analytics resume (without phone number) and link it from /analytics.
   },
 };
 
@@ -32,7 +32,7 @@ export const press = [
 export const proofStats = [
   { value: '6+', label: 'years building ML and analytics products' },
   { value: '~$10M', label: 'loss prevented by a counterfeit detection product' },
-  { value: '20', label: 'awards across Accenture and BRIDGEi2i' },
+  { value: 'Top 20%', label: 'of data scientists in Accenture’s 2023 global assessment' },
   { value: '450+', label: 'colleagues trained in AI/ML, SQL and Excel' },
 ];
 
@@ -53,15 +53,17 @@ export const experience: Role[] = [
     dates: '2026 to present',
     url: 'https://kyfr.ai',
     summary:
-      'KYFR helps people in India see how a purchase, loan or EMI fits their finances before they commit. I lead the AI work.',
-    // TODO(Anirudh): replace with 2 or 3 confirmed points from the Experience Bank (KYFR-AGENT etc.).
+      'Built the AI function from scratch for a conversational personal finance agent, taken from concept to beta in ~6 months. I lead a team of 5.',
     points: [
-      'Designing the AI layer that turns a user’s financial picture into a clear spend, borrow or commit decision',
+      'Own the capability roadmap for a modular agent, deciding which finance features, such as affordability, launch first',
+      'Created evaluation sets for answer accuracy, routing and guardrails as a quality baseline before beta',
+      'Chose an LLM per task to balance quality, latency and cost, without depending on a single vendor',
+      'Put guardrails and PII masking in place so personal bank data is masked before every LLM call',
     ],
   },
   {
     org: 'BITS School of Management (BITSoM), Mumbai',
-    title: 'MBA, Digital Leadership',
+    title: 'MBA, E-commerce and Digital Leadership',
     dates: '2024 to 2026',
     logo: '/img/logos/bitsom_logo.png',
     summary: 'Valedictorian for best academic performance, Class of 2026.',
@@ -76,25 +78,27 @@ export const experience: Role[] = [
     title: 'Specialist Data Scientist',
     dates: 'May 2022 to May 2024',
     logo: '/img/logos/acn_logo.png',
-    summary: 'Recognised as an Accenture Top Data Scientist (top 20% globally). 11 awards.',
+    summary: 'Ranked in the top 20% of data scientists in Accenture’s 2023 Applied Intelligence assessment. STAR award.',
     points: [
-      'Led a counterfeit detection product (ML plus a hybrid rules engine) that prevented ~$10M in losses and cut expert review time ~90%',
-      'Owned a recommendation engine that cut product selection time ~65%, and an AI chatbot that cut decision time ~85%',
-      'Raised adoption of newer products ~20% with a risk-based decision signal',
-      'Won VP endorsement to convert 4+ PoCs into ~$0.4M of projects',
+      'Defined and built a RAG chatbot on OpenAI APIs, cutting customers’ time to a recommendation from ~25s to ~4s',
+      'Owned recommendation algorithms that shortlisted 3 relevant products from 9, cutting selection time by ~65%',
+      'Created a warranty and vulnerability risk score to target upgrades, contributing to a reported ~20% adoption rise',
+      'Secured VP sponsorship at a Fortune 100 tech client, turning 4+ recommender PoCs into a $0.4M funded project',
+      'Led ML and rules engine work to flag counterfeits, preventing ~$10M in losses and cutting review time by ~90%',
     ],
   },
   {
     org: 'BRIDGEi2i Analytics Solutions (acquired by Accenture)',
-    title: 'Senior Analytics Consultant',
+    title: 'Data Analyst to Senior Analytics Consultant',
     dates: 'Jun 2018 to Apr 2022',
     logo: '/img/logos/bridgei2i_logo.jpeg',
-    summary: 'Ai2i Icon for AI/ML excellence and capability building. 9 awards.',
+    summary: 'Ai2i Icon for AI/ML excellence and capability building.',
     points: [
-      'Built budget optimisation and simulation modules for a Fortune 500 B2B client: ~6% higher marketing profit, decisions in half the time',
-      'Marketing mix model that justified $20M+ of annual marketing spend to leadership',
-      'Prevented a ~$1.5M revenue target miss with a forecasting and monitoring dashboard',
-      'Led company-wide SQL and Excel training programmes (SCaLa), 450+ people trained over 4 years',
+      'Built the optimisation and simulation algorithms behind a marketing investment tool for a Fortune 500 B2B client: ~6% profit uplift, scenario decisions in half the time',
+      'Presented marketing mix model insights to Germany and France country heads, helping justify $20M+ in spend',
+      'Built a ~95% accurate revenue forecast and target dashboard that leaders used to avert a ~$1.5M target miss',
+      'Led a 3-member team on KPI dashboards automating 12 analysts’ quarterly reconciliation, saving ~$0.25M a year',
+      'Trained 450+ professionals in SQL, Excel and machine learning as training lead, alongside full-time client delivery',
     ],
   },
   {
@@ -102,7 +106,7 @@ export const experience: Role[] = [
     title: 'B.E. Mechanical Engineering',
     dates: '2014 to 2018',
     logo: '/img/logos/PSG_College_of_Technology_logo.png',
-    summary: 'First class. Internships at DRDL and Bharat Dynamics; published research paper.',
+    summary: 'First class. Internships at DRDL and Bharat Dynamics; published research with a DRDO scientist.',
     points: [],
   },
 ];

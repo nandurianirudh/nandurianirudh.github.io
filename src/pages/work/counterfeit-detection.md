@@ -5,41 +5,42 @@ title: Catching counterfeits before they cost millions
 short: Counterfeit detection
 company: Accenture
 period: 2022 to 2024
-summary: An ML model and a hybrid rules engine that flag likely counterfeit products for an enterprise client, so a small expert team reviews the right cases instead of all of them.
-role: Led the product, end to end
-team: Data science, engineering and the client's expert reviewers
-tags: [Machine learning, Rules engine, Decision support]
+summary: An ML model and a rules engine that flag suspect serial numbers for a Fortune 100 tech client's brand protection team, so experts spend minutes, not an hour, on each batch.
+role: Led the ML model; built the rules engine
+team: Client brand protection experts, plus data science counterparts in the US and Canada
+tags: [Machine learning, Rules engine, Data integration]
 metrics:
   - { value: "~$10M", label: "Business loss prevented" }
   - { value: "~90%", label: "Less expert review time" }
+  - { value: "60 → 5 min", label: "To review a batch of 5 serial numbers" }
 ---
 
-<!-- TODO(Anirudh): fill the sections below from the Experience Bank entry ACN-COUNTERFEIT. Keep to facts you can defend in an interview. -->
+<!-- TODO(Anirudh): interview gaps: how ML and rules were combined; any precision, recall or hit-rate numbers; how the brand protection team acted on flags. -->
 
 ## The problem
 
-Counterfeit products were costing the client real money. Spotting them depended on a small team of experts checking cases by hand, which was slow and could not scale with volume.
+The client's brand protection team had to find counterfeit products at the level of individual serial numbers. The evidence was scattered across four systems: sales, warranty, contracts and returns. A specialist needed about an hour to check just five serial numbers, half of it collating data and half analysing it.
 
 ## My role
 
-I led the product from problem definition to rollout: shaping the requirements with the expert team, leading the modelling work, and driving adoption with the people who would use it every day.
+I led the machine learning model and built the rules engine, working with counterparts in the US and Canada. A real part of the job was bringing together people who disagreed about how the model should work.
 
 ## What we built
 
-- **A predictive model** that scores how likely a product or transaction is to be counterfeit.
-- **A hybrid rules engine** on top of the model, encoding what the experts already knew, so their judgement and the model's signal work together and every flag can be explained.
-- **A review workflow** that puts the highest-risk cases in front of experts first.
+- **One clean view of each serial number**, merging and cleaning the sales, warranty, contract and returns data.
+- **A rules engine** that encodes what the experts already look for and flags suspect serials.
+- **An ML model** that predicts which serials are likely counterfeit, catching patterns the rules miss.
+- **Combined flags** for the brand protection team, using the model's score and the rules together.
 
-<!-- TODO(Anirudh): key decisions and trade-offs. For example: why a hybrid of ML and rules rather than ML alone, how you balanced false positives against missed counterfeits, what data you had to clean or join. -->
+## The key decision: ML plus rules, not either alone
+
+Rules alone were explainable but missed new patterns. A model alone found more, but the experts had no reason to trust a score they couldn't interrogate. Pairing them gave the team flags they could explain and act on, with the model widening the net.
 
 ## How we measured it
 
-<!-- TODO(Anirudh): baseline vs after, how the ~$10M was estimated, over what period. -->
-We tracked the business loss avoided from counterfeits caught, and the time the expert team spent per identification before and after the tool.
+The main measure was expert time per batch: how long it took to review five serial numbers before and after the tool.
 
 ## Outcome
 
-- Prevented an estimated **~$10M** in business losses.
-- Cut the time the expert team needed to identify counterfeits by **~90%**.
-
-<!-- TODO(Anirudh): add a '## What I would do next' section with one or two honest reflections. -->
+- Expert review time for a batch of five serial numbers fell from **~60 minutes to ~5**, about **90%** less.
+- An estimated **~$10M** in business losses prevented.
