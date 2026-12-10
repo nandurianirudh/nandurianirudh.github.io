@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, press, proofStats, experience, builds, testimonials } from '../data/site';
+
+const work = Object.values(import.meta.glob('./work/*.md', { eager: true })) as any[];
+const cases = work
+  .map((w) => ({ ...w.frontmatter, url: w.url }))
+  .sort((a, b) => a.order - b.order);
+
+const logos = [
+  { src: '/img/logos/acn_logo.png', alt: 'Accenture' },
+  { src: '/img/logos/bridgei2i_logo.jpeg', alt: 'BRIDGEi2i' },
+  { src: '/img/logos/bitsom_logo.png', alt: 'BITS School of Management' },
+  { src: '/img/logos/PSG_College_of_Technology_logo.png', alt: 'PSG College of Technology' },
+];
+---
+<Base>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="hero-glow pointer-events-none absolute -inset-20 -z-10" aria-hidden="true"></div>
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 pb-20 md:grid-cols-[1.6fr_1fr] md:pt-24 md:pb-28">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-sm text-muted">
+          <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          {person.current.title} at <a class="font-medium text-ink link-underline" href={person.current.url}>{person.current.org}</a>
+        </p>
+        <h1 class="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+          I turn messy data into <span class="bg-gradient-to-r from-indigo-600 to-sky-500 bg-clip-text text-transparent">AI products people use.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          I’m {person.name}, an AI product manager. I spent 6 years building ML and analytics products at Accenture and BRIDGEi2i, then graduated from BITSoM as Valedictorian of the Class of 2026. Today I lead AI at {person.current.org}.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#work" class="rounded-full bg-ink px-6 py-3 font-medium text-white hover:bg-accent transition-colors">See my work</a>
+          <a href={person.resumes.pm} class="rounded-full border border-line bg-white px-6 py-3 font-medium hover:border-ink transition-colors">Download resume</a>
+          <a href={person.linkedin} class="rounded-full px-4 py-3 font-medium text-muted hover:text-ink">LinkedIn →</a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-56 sm:w-72 md:w-full md:max-w-sm">
+        <div class="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-indigo-200 via-sky-100 to-pink-100 opacity-70 blur-xl" aria-hidden="true"></div>
+        <img src="/img/profile.webp" srcset="/img/profile-sm.webp 400w, /img/profile.webp 800w" sizes="(min-width: 768px) 384px, 320px" width="800" height="1000" alt={`Portrait of ${person.name}`} class="aspect-[4/5] w-full rounded-[1.75rem] object-cover shadow-xl" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof strip -->
+  <section aria-label="Highlights" class="border-y border-line bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-12">
+      <dl class="grid grid-cols-2 gap-8 md:grid-cols-4">
+        {proofStats.map((s) => (
+          <div data-reveal>
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</dd>
+            <dd class="mt-1 text-sm text-muted">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="mt-10 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+        <ul class="flex flex-wrap items-center gap-x-8 gap-y-4" aria-label="Where I have worked and studied">
+          {logos.map((l) => <li><img src={l.src} alt={l.alt} title={l.alt} class="h-10 w-auto max-w-[130px] object-contain opacity-90 hover:opacity-100 transition" loading="lazy" /></li>)}
+        </ul>
+        <p class="text-sm text-muted">
+          Valedictorian, BITSoM 2026, as reported by{' '}
+          {press.map((p, i) => <>{i > 0 && ' and '}<a class="font-medium text-ink link-underline" href={p.url}>{p.outlet}</a></>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies -->
+  <section id="work" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-sm font-medium uppercase tracking-widest text-accent">Selected work</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Products I’ve led, and what changed because of them</h2>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {cases.map((c) => (
+        <a href={c.url} data-reveal class="group flex flex-col rounded-3xl border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl">
+          <p class="text-sm text-muted">{c.company} · {c.period}</p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight">{c.title}</h3>
+          <p class="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{c.summary}</p>
+          <div class="mt-6 flex items-end justify-between border-t border-line pt-5">
+            <div>
+              <p class="text-2xl font-semibold">{c.metrics[0].value}</p>
+              <p class="text-xs text-muted">{c.metrics[0].label}</p>
+            </div>
+            <span class="text-sm font-medium text-accent">Read case study <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- AI builds -->
+  <section id="builds" class="scroll-mt-20 bg-ink text-white">
+    <div class="mx-auto max-w-6xl px-5 py-24">
+      <div class="max-w-2xl" data-reveal>
+        <p class="text-sm font-medium uppercase tracking-widest text-indigo-300">AI builds</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Things I build to stay hands-on</h2>
+        <p class="mt-4 text-slate-300">A product manager for AI should know what the models can and can’t do. These are projects I’ve built or helped build outside my day job.</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {builds.map((b) => (
+          <article data-reveal class="flex flex-col rounded-3xl border border-white/10 bg-white/5 p-7 transition hover:border-indigo-400/60 hover:bg-white/10">
+            <h3 class="text-lg font-semibold">{b.title}</h3>
+            <p class="mt-3 flex-1 text-[15px] leading-relaxed text-slate-300">{b.blurb}</p>
+            <ul class="mt-5 flex flex-wrap gap-2">{b.tags.map((t) => <li class="rounded-full bg-white/10 px-2.5 py-1 text-xs text-slate-200">{t}</li>)}</ul>
+            <a href={b.repo} class="mt-6 text-sm font-medium text-indigo-300 hover:text-white">View code on GitHub →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+    <div class="grid gap-12 md:grid-cols-[1fr_2fr]">
+      <div data-reveal>
+        <p class="text-sm font-medium uppercase tracking-widest text-accent">Experience</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">From engineering to data science to product</h2>
+        <p class="mt-4 text-muted">Hiring for analytics or data science leadership? <a href="/analytics/" class="font-medium text-ink link-underline">See my analytics profile</a>.</p>
+      </div>
+      <ol class="relative border-l border-line">
+        {experience.map((r) => (
+          <li class="ml-6 pb-10 last:pb-0" data-reveal>
+            <span class="absolute -left-[5px] mt-2 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-paper" aria-hidden="true"></span>
+            <p class="text-sm text-muted">{r.dates}</p>
+            <h3 class="mt-1 text-lg font-semibold">{r.title}, {r.url ? <a class="link-underline" href={r.url}>{r.org}</a> : r.org}</h3>
+            <p class="mt-1 text-[15px] text-muted">{r.summary}</p>
+            {r.points.length > 0 && (
+              <ul class="mt-3 space-y-1.5 text-[15px] leading-relaxed">
+                {r.points.map((p) => <li class="flex gap-2"><span class="text-accent" aria-hidden="true">–</span><span>{p}</span></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="border-y border-line bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-24">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
+        <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">What colleagues say</h2>
+        <a href="https://www.linkedin.com/in/anirudh-nanduri/details/recommendations/" class="text-sm font-medium text-accent">All recommendations on LinkedIn →</a>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {testimonials.map((t) => (
+          <figure data-reveal class="rounded-3xl bg-paper p-7">
+            <blockquote class="text-[17px] leading-relaxed">“{t.quote}”</blockquote>
+            <figcaption class="mt-5 text-sm"><span class="font-semibold">{t.name}</span><span class="text-muted">, {t.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+    <div class="rounded-[2rem] bg-gradient-to-br from-indigo-600 to-sky-500 p-10 text-white sm:p-14" data-reveal>
+      <h2 class="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Building an AI product? Let’s talk.</h2>
+      <p class="mt-4 max-w-xl text-indigo-50">I’m always up for a conversation about AI products, data and decision-making, and about AI product manager roles. Based in {person.location}.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`mailto:${person.email}`} class="rounded-full bg-white px-6 py-3 font-medium text-ink hover:bg-indigo-50">Email me</a>
+        <a href={person.linkedin} class="rounded-full border border-white/50 px-6 py-3 font-medium hover:bg-white/10">LinkedIn</a>
+        <a href={person.resumes.pm} class="rounded-full border border-white/50 px-6 py-3 font-medium hover:bg-white/10">Resume (PDF)</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { person } from '../data/site';
+
+interface Props { title?: string; description?: string; path?: string }
+const {
+  title = `${person.name} · ${person.role}`,
+  description = `${person.name} is an AI product manager and Founding AI Lead at KYFR, with 6+ years building ML and analytics products at Accenture and BRIDGEi2i, and an MBA from BITSoM (Valedictorian, Class of 2026).`,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  alternateName: [person.legalName, person.pressName],
+  jobTitle: person.current.title,
+  worksFor: { '@type': 'Organization', name: person.current.org, url: person.current.url },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'BITS School of Management (BITSoM)' },
+    { '@type': 'CollegeOrUniversity', name: 'PSG College of Technology' },
+  ],
+  award: 'Valedictorian, BITSoM Class of 2026',
+  url: Astro.site?.toString(),
+  image: new URL('/img/profile.webp', Astro.site).toString(),
+  sameAs: [person.linkedin, person.github],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#fafaf7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class="min-h-screen font-sans antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus:rounded">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const els = document.querySelectorAll('[data-reveal]');
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
