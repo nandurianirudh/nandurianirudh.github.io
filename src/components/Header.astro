@@ -5,6 +5,7 @@ const links = [
   { href: '/#work', label: 'Work' },
   { href: '/#builds', label: 'AI builds' },
   { href: '/#experience', label: 'Experience' },
+  { href: '/#recognition', label: 'Recognition' },
   { href: '/analytics/', label: 'Analytics' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -30,3 +31,7 @@ const links = [
     </div>
   </nav>
 </header>
+<script>
+  document.querySelectorAll('header details a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+</script>

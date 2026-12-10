@@ -29,7 +29,7 @@ const themes = [
   {
     title: 'Machine learning in production',
     points: [
-      'Counterfeit detection model and rules engine: ~$10M loss prevented, ~90% less expert review time (Accenture)',
+      'Counterfeit detection model and rules engine: an estimated ~$10M loss prevented, ~90% less expert review time (Accenture)',
       'Recommendation algorithms that shortlisted 3 relevant products from 9, cutting selection time ~65%',
       'Time series model (~90% accurate) forecasting device usage to find power-saving windows for ESG goals',
     ],
@@ -58,7 +58,9 @@ const tools = ['Python', 'SQL', 'Machine learning', 'Forecasting', 'Optimisation
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={`mailto:${person.email}`} class="rounded-full bg-ink px-6 py-3 font-medium text-white hover:bg-accent transition-colors">Email me</a>
         <a href={person.linkedin} class="rounded-full border border-line bg-white px-6 py-3 font-medium hover:border-ink transition-colors">LinkedIn</a>
+        <a href={person.resumes.pm} class="rounded-full px-4 py-3 font-medium text-muted hover:text-ink">Resume (PDF) →</a>
       </div>
+      <p class="mt-5 text-sm text-muted">Email: <span class="select-all font-medium text-ink">{person.email}</span></p>
     </div>
   </section>
 
@@ -89,7 +91,7 @@ const tools = ['Python', 'SQL', 'Machine learning', 'Forecasting', 'Optimisation
       <h2 class="text-sm font-medium uppercase tracking-widest text-muted">Toolkit</h2>
       <ul class="mt-4 flex flex-wrap gap-2">{tools.map((t) => <li class="rounded-full border border-line bg-white px-3 py-1.5 text-sm">{t}</li>)}</ul>
     </div>
-    <p class="mt-12 text-muted" data-reveal>Deeper write-ups: <a class="font-medium text-ink link-underline" href="/work/marketing-optimizer/">marketing investment optimizer</a>, <a class="font-medium text-ink link-underline" href="/work/counterfeit-detection/">counterfeit detection</a> and <a class="font-medium text-ink link-underline" href="/work/recommendation-engine/">recommendation engine</a>.</p>
+    <p class="mt-12 text-muted" data-reveal>Deeper write-ups: <a class="font-medium text-ink link-underline" href="/work/marketing-optimizer/">marketing investment optimiser</a>, <a class="font-medium text-ink link-underline" href="/work/counterfeit-detection/">counterfeit detection</a> and <a class="font-medium text-ink link-underline" href="/work/recommendation-engine/">recommendation engine</a>.</p>
   </section>
 
   <section class="border-t border-line bg-white">

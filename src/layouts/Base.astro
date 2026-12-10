@@ -8,10 +8,10 @@ import { person } from '../data/site';
 interface Props { title?: string; description?: string; path?: string }
 const {
   title = `${person.name} · ${person.role}`,
-  description = `${person.name} is an AI product manager with 6+ years building ML and analytics products at Accenture and BRIDGEi2i, and an MBA from BITSoM (Valedictorian, Class of 2026).`,
+  description = `${person.name} is an AI product manager and Founding AI Lead with 6+ years building ML and analytics products at Accenture and BRIDGEi2i, and an MBA from BITSoM (Valedictorian, Class of 2026).`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',

@@ -2,7 +2,7 @@
 layout: ../../layouts/CaseStudy.astro
 order: 3
 title: Helping a Fortune 500 company decide where to spend on marketing
-short: Marketing investment optimizer
+short: Marketing investment optimiser
 company: BRIDGEi2i
 period: 2018 to 2022
 summary: The optimisation and simulation engine inside an online marketing investment tool for a Fortune 500 B2B tech client, built on the marketing mix model I had developed for them.
@@ -27,7 +27,7 @@ I developed and co-led the budget optimisation and simulation algorithms that si
 
 - **A simulator** that projects revenue for any spend plan, using saturation curves from the marketing mix model.
 - **An optimiser** that maximises return per marketing dollar, within the budget set for each brand and each month.
-- Earlier, the **marketing mix model** itself, whose insights I presented to the Germany and France country heads, helping justify **$20M+** in spend.
+- Earlier, the **marketing mix model** itself, whose insights I presented to the Germany and France country heads, helping justify **$20M+** in annual spend.
 
 ## Key decisions
 
