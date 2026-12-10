@@ -8,7 +8,7 @@ import { person } from '../data/site';
 interface Props { title?: string; description?: string; path?: string }
 const {
   title = `${person.name} · ${person.role}`,
-  description = `${person.name} is an AI product manager and Founding AI Lead with 6+ years building ML and analytics products at Accenture and BRIDGEi2i, and an MBA from BITSoM (Valedictorian, Class of 2026).`,
+  description = `${person.name} is an AI product manager and Founding AI Lead: more than half a decade of ML and analytics for Fortune 100 and 500 clients at Accenture and BRIDGEi2i, now building LLM agents, evals and guardrails. MBA, BITSoM.`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
@@ -16,7 +16,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: person.name,
-  alternateName: [person.legalName, person.pressName],
+  alternateName: [person.shortName, person.legalName, person.pressName],
   jobTitle: person.role,
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'BITS School of Management (BITSoM)' },
