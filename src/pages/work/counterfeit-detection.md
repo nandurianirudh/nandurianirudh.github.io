@@ -15,8 +15,6 @@ metrics:
   - { value: "60 → 5 min", label: "To review a batch of 5 serial numbers" }
 ---
 
-<!-- TODO(Anirudh): interview gaps: how ML and rules were combined; any precision, recall or hit-rate numbers; how the brand protection team acted on flags. -->
-
 ## The problem
 
 The client's brand protection team had to find counterfeit products at the level of individual serial numbers. The evidence was scattered across four systems: sales, warranty, contracts and returns. A specialist needed about an hour to check just five serial numbers, half of it collating data and half analysing it.
@@ -30,15 +28,19 @@ I led the machine learning model and built the rules engine, working with counte
 - **One clean view of each serial number**, merging and cleaning the sales, warranty, contract and returns data.
 - **A rules engine** that encodes what the experts already look for and flags suspect serials.
 - **An ML model** that predicts which serials are likely counterfeit, catching patterns the rules miss.
-- **Combined flags** for the brand protection team, using the model's score and the rules together.
+- **A review website** for the brand protection team. Each serial number gets its own row showing which preset rules it triggered, with the model's counterfeit probability alongside. Reviewers see everything at once instead of running queries and piecing it together themselves.
 
 ## The key decision: ML plus rules, not either alone
 
-Rules alone were explainable but missed new patterns. A model alone found more, but the experts had no reason to trust a score they couldn't interrogate. Pairing them gave the team flags they could explain and act on, with the model widening the net.
+Rules work as quick, explainable flags: the expert can see exactly which criterion a serial tripped. But there were many signals, and no single rule says how likely a serial is to be fake. The ML score fills that gap by weighing all the signals into one probability. Showing both side by side let experts trust the flags and prioritise with the score.
 
 ## How we measured it
 
-The main measure was expert time per batch: how long it took to review five serial numbers before and after the tool.
+The main measure was expert time per batch: how long it took to review five serial numbers before and after the tool. The experts also told us they were finding counterfeits more effectively, though we didn't track a formal accuracy figure.
+
+## What happened to a flag
+
+The brand protection team investigated flagged serials with the vendors concerned: checking whether the product was original, grey market or fake, seizing illegal stock so it came off the market, and trying to trace where it came from.
 
 ## Outcome
 
