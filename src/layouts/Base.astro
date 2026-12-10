@@ -8,7 +8,7 @@ import { person } from '../data/site';
 interface Props { title?: string; description?: string; path?: string }
 const {
   title = `${person.name} · ${person.role}`,
-  description = `${person.name} is an AI product manager and Founding AI Lead at KYFR, with 6+ years building ML and analytics products at Accenture and BRIDGEi2i, and an MBA from BITSoM (Valedictorian, Class of 2026).`,
+  description = `${person.name} is an AI product manager with 6+ years building ML and analytics products at Accenture and BRIDGEi2i, and an MBA from BITSoM (Valedictorian, Class of 2026).`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
@@ -17,8 +17,7 @@ const jsonLd = {
   '@type': 'Person',
   name: person.name,
   alternateName: [person.legalName, person.pressName],
-  jobTitle: person.current.title,
-  worksFor: { '@type': 'Organization', name: person.current.org, url: person.current.url },
+  jobTitle: person.role,
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'BITS School of Management (BITSoM)' },
     { '@type': 'CollegeOrUniversity', name: 'PSG College of Technology' },
