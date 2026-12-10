@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, testimonials } from '../data/site';
+
+const stats = [
+  { value: '$20M+', label: 'annual marketing spend justified with a marketing mix model' },
+  { value: '~$1.5M', label: 'revenue target miss prevented with forecasting and monitoring' },
+  { value: '~95%', label: 'accuracy of a group-level revenue forecasting model' },
+  { value: '450+', label: 'people trained in AI/ML, SQL and Excel' },
+];
+
+const themes = [
+  {
+    title: 'Forecasting and planning',
+    points: [
+      'Revenue model forecasting group-wise revenue from business inputs at ~95% accuracy (BRIDGEi2i)',
+      'Product life cycle analysis that cut the realised revenue target gap by ~30%, plus a VBA tool that removed ~95% of the manpower needed to support it',
+      'Monitoring dashboard combining forecasts and sales behaviour that prevented a ~$1.5M target miss',
+    ],
+  },
+  {
+    title: 'Marketing science',
+    points: [
+      'Marketing mix model, built with 3 cross-functional counterparts, that justified $20M+ of annual spend to leadership',
+      'Budget optimisation and simulation for a Fortune 500 B2B client: ~6% higher marketing profit, decisions in half the time',
+      'Lead funnel and campaign diagnostics that improved client performance by ~25%',
+    ],
+  },
+  {
+    title: 'Machine learning in production',
+    points: [
+      'Counterfeit detection model and rules engine: ~$10M loss prevented, ~90% less expert review time (Accenture)',
+      'Recommendation algorithms that shortlisted 3 relevant products from 9, cutting selection time ~65%',
+      'Time series model (~90% accurate) forecasting device usage to find power-saving windows for ESG goals',
+    ],
+  },
+  {
+    title: 'Building teams and capability',
+    points: [
+      'Led a 3-member team on KPI dashboards automating 12 analysts’ quarterly reconciliation, saving ~$0.25M a year',
+      'Ran company-wide Excel (180+ trained) and SQL (90+ trained) programmes as SCaLa lead',
+      'Mentored three graduate hires to run client analyses independently',
+    ],
+  },
+];
+
+const tools = ['Python', 'SQL', 'Machine learning', 'Forecasting', 'Optimisation', 'Marketing mix modelling', 'LLMs', 'Tableau', 'Qlik Sense', 'Excel and VBA', 'Spark'];
+---
+<Base title={`${person.name} · Analytics and Data Science`} description={`${person.name}: 6+ years leading analytics and data science work at Accenture and BRIDGEi2i, from forecasting and marketing science to ML in production. MBA, BITSoM (Valedictorian 2026).`}>
+  <section class="relative overflow-hidden">
+    <div class="hero-glow pointer-events-none absolute -inset-20 -z-10" aria-hidden="true"></div>
+    <div class="mx-auto max-w-4xl px-5 pt-16 pb-16 md:pt-24">
+      <p class="text-sm font-medium uppercase tracking-widest text-accent">Analytics and data science</p>
+      <h1 class="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">Analysis that changes the decision, not just the dashboard.</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        6+ years leading analytics and data science work at Accenture and BRIDGEi2i: forecasting, marketing science and ML in production, including for a Fortune 500 client. Ranked in the top 20% of data scientists in Accenture’s 2023 global assessment and BRIDGEi2i’s Ai2i Icon. MBA from BITSoM, Valedictorian 2026.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`mailto:${person.email}`} class="rounded-full bg-ink px-6 py-3 font-medium text-white hover:bg-accent transition-colors">Email me</a>
+        <a href={person.linkedin} class="rounded-full border border-line bg-white px-6 py-3 font-medium hover:border-ink transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Highlights" class="border-y border-line bg-white">
+    <dl class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-12 md:grid-cols-4">
+      {stats.map((s) => (
+        <div data-reveal>
+          <dt class="sr-only">{s.label}</dt>
+          <dd class="text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</dd>
+          <dd class="mt-1 text-sm text-muted">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-24">
+    <div class="grid gap-6 md:grid-cols-2">
+      {themes.map((t) => (
+        <article data-reveal class="rounded-3xl border border-line bg-white p-8">
+          <h2 class="text-xl font-semibold tracking-tight">{t.title}</h2>
+          <ul class="mt-4 space-y-2.5 text-[15px] leading-relaxed">
+            {t.points.map((p) => <li class="flex gap-2"><span class="text-accent" aria-hidden="true">–</span><span>{p}</span></li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="mt-12" data-reveal>
+      <h2 class="text-sm font-medium uppercase tracking-widest text-muted">Toolkit</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">{tools.map((t) => <li class="rounded-full border border-line bg-white px-3 py-1.5 text-sm">{t}</li>)}</ul>
+    </div>
+    <p class="mt-12 text-muted" data-reveal>Deeper write-ups: <a class="font-medium text-ink link-underline" href="/work/marketing-optimizer/">marketing investment optimizer</a>, <a class="font-medium text-ink link-underline" href="/work/counterfeit-detection/">counterfeit detection</a> and <a class="font-medium text-ink link-underline" href="/work/recommendation-engine/">recommendation engine</a>.</p>
+  </section>
+
+  <section class="border-t border-line bg-white">
+    <div class="mx-auto grid max-w-6xl gap-6 px-5 py-20 md:grid-cols-2">
+      {testimonials.slice(0, 2).map((t) => (
+        <figure data-reveal class="rounded-3xl bg-paper p-7">
+          <blockquote class="text-[17px] leading-relaxed">“{t.quote}”</blockquote>
+          <figcaption class="mt-5 text-sm"><span class="font-semibold">{t.name}</span><span class="text-muted">, {t.role}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</Base>

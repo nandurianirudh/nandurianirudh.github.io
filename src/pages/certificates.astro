@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, certificates } from '../data/site';
+---
+<Base title={`Certificates and awards · ${person.name}`} description={`Awards, course certificates and other credentials of ${person.name}.`}>
+  <div class="mx-auto max-w-4xl px-5 pt-14 pb-24">
+    <a href="/" class="text-sm text-muted hover:text-ink">← Home</a>
+    <h1 class="mt-6 text-4xl font-semibold tracking-tight">Certificates and awards</h1>
+    <p class="mt-4 text-muted">The original documents behind the claims on this site. Each opens as a PDF.</p>
+    {certificates.map((g) => (
+      <section class="mt-12">
+        <h2 class="text-sm font-medium uppercase tracking-widest text-accent">{g.group}</h2>
+        <ul class="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+          {g.items.map((c) => (
+            <li>
+              <a href={c.file} class="flex items-center justify-between gap-4 px-5 py-4 hover:bg-accent-soft/60">
+                <span><span class="font-medium">{c.title}</span><span class="block text-sm text-muted">{c.org}</span></span>
+                <span class="shrink-0 text-xs font-medium text-muted">PDF ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

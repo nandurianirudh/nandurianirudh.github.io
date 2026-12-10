@@ -1,0 +1,39 @@
+---
+import Base from './Base.astro';
+import { person } from '../data/site';
+const { frontmatter } = Astro.props;
+const fm = frontmatter;
+---
+<Base title={`${fm.title} · ${person.name}`} description={fm.summary}>
+  <article class="mx-auto max-w-3xl px-5 pt-14 pb-20">
+    <a href="/#work" class="text-sm text-muted hover:text-ink">← All work</a>
+    <p class="mt-8 text-sm font-medium uppercase tracking-widest text-accent">{fm.company} · {fm.period}</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{fm.title}</h1>
+    <p class="mt-5 text-lg leading-relaxed text-muted">{fm.summary}</p>
+
+    <dl class="mt-10 flex flex-col gap-4 sm:flex-row">
+      {fm.metrics.map((m: { value: string; label: string }) => (
+        <div class="flex-1 rounded-2xl border border-line bg-white p-5">
+          <dt class="text-sm text-muted">{m.label}</dt>
+          <dd class="mt-1 text-3xl font-semibold tracking-tight">{m.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-line py-5 text-sm sm:grid-cols-4">
+      <div><dt class="text-muted">My role</dt><dd class="font-medium">{fm.role}</dd></div>
+      <div><dt class="text-muted">Team</dt><dd class="font-medium">{fm.team}</dd></div>
+      <div class="col-span-2"><dt class="text-muted">Toolkit</dt><dd class="font-medium">{fm.tags.join(' · ')}</dd></div>
+    </dl>
+
+    <div class="prose prose-slate mt-10 max-w-none prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-2xl prose-a:text-accent">
+      <slot />
+    </div>
+
+    <p class="mt-14 rounded-2xl bg-accent-soft p-5 text-sm text-ink/80">Client names and some figures are withheld for confidentiality. Happy to walk through the details in a conversation.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/#work" class="rounded-full border border-line bg-white px-5 py-2 text-sm font-medium hover:border-ink">More case studies</a>
+      <a href={`mailto:${person.email}`} class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-accent">Get in touch</a>
+    </div>
+  </article>
+</Base>
