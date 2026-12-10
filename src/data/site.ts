@@ -162,6 +162,15 @@ export const testimonials = [
   },
 ];
 
+export const recognition = [
+  { title: 'Valedictorian', org: 'BITS School of Management, Class of 2026', note: 'For best academic performance in the graduating class of 157.', proof: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani', proofLabel: 'Press coverage' },
+  { title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.' },
+  { title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration, among 6 workplace awards at Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf' },
+  { title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', proof: '/docs/accolades/Ai2i_Letter.pdf' },
+  { title: 'Torch Bearer', org: 'BRIDGEi2i', note: 'For exemplary leadership.', proof: '/docs/accolades/BU_Torch_Bearer.pdf' },
+  { title: 'Published research', org: 'International Journal of Engineering Research & Technology', note: 'Research paper written with a DRDO scientist during engineering.', proof: '/docs/accolades/Research_Paper.pdf' },
+];
+
 export type Doc = { title: string; org: string; file: string };
 
 export const certificates: { group: string; items: Doc[] }[] = [
