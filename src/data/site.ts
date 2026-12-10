@@ -115,9 +115,8 @@ export const builds = [
   {
     title: 'AI contract risk reviewer',
     blurb:
-      'Splits B2B contracts into clauses, flags 10 high-risk clause types and scores the risk using several LLMs (GPT-4o, Claude, Gemini). FastAPI and React.',
-    tags: ['LLMs', 'Multi-model', 'Team project'],
-    // TODO(Anirudh): state your exact role on this team project.
+      'Compares B2B contracts clause by clause, flags 10 high-risk clause types and scores the risk with several LLMs (GPT-4o, Claude, Gemini), using an LLM as a judge for the final call. I proposed the idea and designed and built the AI core; a teammate handled the app scaffolding.',
+    tags: ['LLMs', 'LLM-as-judge', 'Multi-model'],
     repo: 'https://github.com/rrb-ragini/AIAP_15_AI-Powered-Contract-Risk-Management',
   },
   {
