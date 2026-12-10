@@ -10,7 +10,7 @@ role: Led the ML model; built the rules engine
 team: Client brand protection experts, plus data science counterparts in the US and Canada
 tags: [Machine learning, Rules engine, Data integration]
 metrics:
-  - { value: "~$10M", label: "Business loss prevented" }
+  - { value: "~$10M", label: "Estimated business loss prevented" }
   - { value: "~90%", label: "Less expert review time" }
   - { value: "60 → 5 min", label: "To review a batch of 5 serial numbers" }
 ---

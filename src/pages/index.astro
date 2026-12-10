@@ -36,7 +36,7 @@ const logos = [
           <a href={person.linkedin} class="rounded-full px-4 py-3 font-medium text-muted hover:text-ink">LinkedIn →</a>
         </div>
       </div>
-      <div class="relative mx-auto w-56 sm:w-72 md:w-full md:max-w-sm">
+      <div class="relative mx-auto w-40 sm:w-64 md:w-full md:max-w-sm">
         <div class="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-indigo-200 via-sky-100 to-pink-100 opacity-70 blur-xl" aria-hidden="true"></div>
         <img src="/img/profile.webp" srcset="/img/profile-sm.webp 400w, /img/profile.webp 800w" sizes="(min-width: 768px) 384px, 320px" width="800" height="1000" alt={`Portrait of ${person.name}`} class="aspect-[4/5] w-full rounded-[1.75rem] object-cover shadow-xl" fetchpriority="high" />
       </div>
@@ -100,7 +100,7 @@ const logos = [
         <p class="mt-4 text-slate-300">A product manager for AI should know what the models can and can’t do. These are projects I’ve built or helped build outside my day job.</p>
       </div>
       <div class="mt-12 grid gap-6 md:grid-cols-3">
-        {builds.map((b) => (
+        {builds.filter((b) => b.ai).map((b) => (
           <article data-reveal class="flex flex-col rounded-3xl border border-white/10 bg-white/5 p-7 transition hover:border-indigo-400/60 hover:bg-white/10">
             <h3 class="text-lg font-semibold">{b.title}</h3>
             <p class="mt-3 flex-1 text-[15px] leading-relaxed text-slate-300">{b.blurb}</p>
@@ -109,6 +109,9 @@ const logos = [
           </article>
         ))}
       </div>
+      {builds.filter((b) => !b.ai).map((b) => (
+        <p class="mt-8 text-sm text-slate-300" data-reveal>Also built: <span class="font-medium text-white">{b.title}</span>, {b.short} <a href={b.repo} class="font-medium text-indigo-300 hover:text-white">Code on GitHub →</a></p>
+      ))}
     </div>
   </section>
 
@@ -122,8 +125,8 @@ const logos = [
       </div>
       <ol class="relative border-l border-line">
         {experience.map((r) => (
-          <li class="ml-6 pb-10 last:pb-0" data-reveal>
-            <span class="absolute -left-[5px] mt-2 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-paper" aria-hidden="true"></span>
+          <li class="relative ml-6 pb-10 last:pb-0" data-reveal>
+            <span class="absolute -left-[29px] top-0 mt-2 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-paper" aria-hidden="true"></span>
             <p class="text-sm text-muted">{r.dates}</p>
             <h3 class="mt-1 text-lg font-semibold">{r.title}, {r.url ? <a class="link-underline" href={r.url}>{r.org}</a> : r.org}</h3>
             <p class="mt-1 text-[15px] text-muted">{r.summary}</p>
@@ -189,6 +192,7 @@ const logos = [
         <a href={person.linkedin} class="rounded-full border border-white/50 px-6 py-3 font-medium hover:bg-white/10">LinkedIn</a>
         <a href={person.resumes.pm} class="rounded-full border border-white/50 px-6 py-3 font-medium hover:bg-white/10">Resume (PDF)</a>
       </div>
+      <p class="mt-6 text-sm text-indigo-50">Email: <span class="select-all font-medium text-white">{person.email}</span></p>
     </div>
   </section>
 </Base>

@@ -31,7 +31,7 @@ export const press = [
 
 export const proofStats = [
   { value: '6+', label: 'years building ML and analytics products' },
-  { value: '~$10M', label: 'loss prevented by a counterfeit detection product' },
+  { value: '~$10M', label: 'estimated loss prevented by a counterfeit detection product' },
   { value: 'Top 20%', label: 'of data scientists in Accenture’s 2023 global assessment' },
   { value: '450+', label: 'colleagues trained in AI/ML, SQL and Excel' },
 ];
@@ -84,7 +84,7 @@ export const experience: Role[] = [
       'Owned recommendation algorithms that shortlisted 3 relevant products from 9, cutting selection time by ~65%',
       'Created a warranty and vulnerability risk score to target upgrades, contributing to a reported ~20% adoption rise',
       'Secured VP sponsorship at a Fortune 100 tech client, turning 4+ recommender PoCs into a $0.4M funded project',
-      'Led ML and rules engine work to flag counterfeits, preventing ~$10M in losses and cutting review time by ~90%',
+      'Led ML and rules engine work to flag counterfeits, preventing an estimated ~$10M in losses and cutting review time by ~90%',
     ],
   },
   {
@@ -95,7 +95,7 @@ export const experience: Role[] = [
     summary: 'Ai2i Icon for AI/ML excellence and capability building.',
     points: [
       'Built the optimisation and simulation algorithms behind a marketing investment tool for a Fortune 500 B2B client: ~6% profit uplift, scenario decisions in half the time',
-      'Presented marketing mix model insights to Germany and France country heads, helping justify $20M+ in spend',
+      'Presented marketing mix model insights to Germany and France country heads, helping justify $20M+ in annual spend',
       'Built a ~95% accurate revenue forecast and target dashboard that leaders used to avert a ~$1.5M target miss',
       'Led a 3-member team on KPI dashboards automating 12 analysts’ quarterly reconciliation, saving ~$0.25M a year',
       'Trained 450+ professionals in SQL, Excel and machine learning as training lead, alongside full-time client delivery',
@@ -117,6 +117,7 @@ export const builds = [
     blurb:
       'Compares B2B contracts clause by clause, flags 10 high-risk clause types and scores the risk with several LLMs (GPT-4o, Claude, Gemini), using an LLM as a judge for the final call. I proposed the idea and designed and built the AI core; a teammate handled the app scaffolding.',
     tags: ['LLMs', 'LLM-as-judge', 'Multi-model'],
+    ai: true,
     repo: 'https://github.com/rrb-ragini/AIAP_15_AI-Powered-Contract-Risk-Management',
   },
   {
@@ -124,6 +125,7 @@ export const builds = [
     blurb:
       'Question answering over your own documents, fully local: chunking, sentence-transformer embeddings, Weaviate vector search and a Streamlit UI.',
     tags: ['RAG', 'Embeddings', 'Weaviate'],
+    ai: true,
     repo: 'https://github.com/nandurianirudh/local_rag_pure_python',
   },
   {
@@ -131,6 +133,8 @@ export const builds = [
     blurb:
       'A full-stack personal finance tracker with live prices from market and broker APIs, scheduled refreshes and a Next.js dashboard on a FastAPI and Postgres backend.',
     tags: ['Full stack', 'Fintech', 'APIs'],
+    ai: false,
+    short: 'a full-stack personal finance app with live market and broker data.',
     repo: 'https://github.com/nandurianirudh/networthsite',
   },
 ];
@@ -165,10 +169,10 @@ export const testimonials = [
 export const recognition = [
   { title: 'Valedictorian', org: 'BITS School of Management, Class of 2026', note: 'For best academic performance in the graduating class of 157.', proof: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani', proofLabel: 'Press coverage' },
   { title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.' },
-  { title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration, among 6 workplace awards at Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf' },
+  { title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration. One of 6 workplace awards and 5 leadership recognitions across Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf' },
   { title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', proof: '/docs/accolades/Ai2i_Letter.pdf' },
   { title: 'Torch Bearer', org: 'BRIDGEi2i', note: 'For exemplary leadership.', proof: '/docs/accolades/BU_Torch_Bearer.pdf' },
-  { title: 'Published research', org: 'International Journal of Engineering Research & Technology', note: 'Research paper written with a DRDO scientist during engineering.', proof: '/docs/accolades/Research_Paper.pdf' },
+  { title: 'Published research', org: 'International Journal of Modern Engineering and Research Technology', note: 'Paper written with a DRDO scientist, published in the journal’s 2018 conference special issue.', proof: '/docs/accolades/Research_Paper.pdf' },
 ];
 
 export type Doc = { title: string; org: string; file: string };
@@ -179,19 +183,19 @@ export const certificates: { group: string; items: Doc[] }[] = [
     items: [
       { title: 'Merit List Certificate', org: 'BITSoM', file: '/docs/accolades/MERIT_LIST_CERTIFICATE.pdf' },
       { title: 'Teaching and Mentoring', org: 'Accenture', file: '/docs/accolades/ACN_Teaching_Certificate.pdf' },
-      { title: 'Actively Innovate', org: 'Accenture', file: '/docs/accolades/Actively_Innovate_Ruchik.pdf' },
-      { title: 'Care Deeply', org: 'Accenture', file: '/docs/accolades/care_deeply_ruchik.pdf' },
-      { title: 'Client Value Creation', org: 'Accenture', file: '/docs/accolades/Client_Value_Creation_Sanjeev.pdf' },
+      { title: 'Actively Innovate', org: 'Accenture', file: '/docs/accolades/Actively_Innovate_Award.pdf' },
+      { title: 'Care Deeply', org: 'Accenture', file: '/docs/accolades/Care_Deeply_Award.pdf' },
+      { title: 'Client Value Creation', org: 'Accenture', file: '/docs/accolades/Client_Value_Creation_Award.pdf' },
       { title: 'Cool Collaborator and STAR', org: 'Accenture', file: '/docs/accolades/cool_collaborator_star_award.pdf' },
-      { title: 'Senior Appreciation', org: 'Accenture', file: '/docs/accolades/Hemanshu_Senior_Appreciation_Award.pdf' },
+      { title: 'Senior Appreciation', org: 'Accenture', file: '/docs/accolades/Senior_Appreciation_Award.pdf' },
       { title: 'IS Elite Advocate', org: 'Accenture', file: '/docs/accolades/IS_Elite_Certificate.pdf' },
-      { title: 'Stewardship', org: 'Accenture', file: '/docs/accolades/ashmita_stewardship.pdf' },
+      { title: 'Stewardship', org: 'Accenture', file: '/docs/accolades/Stewardship_Award.pdf' },
       { title: 'Ai2i Icon', org: 'BRIDGEi2i', file: '/docs/accolades/Ai2i_Letter.pdf' },
       { title: 'Torch Bearer', org: 'BRIDGEi2i', file: '/docs/accolades/BU_Torch_Bearer.pdf' },
       { title: 'MMM Team Award', org: 'BRIDGEi2i', file: '/docs/accolades/MMM_Team_Award.pdf' },
       { title: 'SCaLa Annual Award', org: 'BRIDGEi2i', file: '/docs/accolades/ScaLa_Annual_Award.pdf' },
       { title: 'Spot Award', org: 'BRIDGEi2i', file: '/docs/accolades/Spot_Award.pdf' },
-      { title: 'Published research paper', org: 'International Journal of Engineering Research & Technology', file: '/docs/accolades/Research_Paper.pdf' },
+      { title: 'Published research paper', org: 'International Journal of Modern Engineering and Research Technology (2018 conference special issue)', file: '/docs/accolades/Research_Paper.pdf' },
     ],
   },
   {

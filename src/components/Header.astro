@@ -31,3 +31,7 @@ const links = [
     </div>
   </nav>
 </header>
+<script>
+  document.querySelectorAll('header details a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+</script>
