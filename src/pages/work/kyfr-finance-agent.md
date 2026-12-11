@@ -41,7 +41,7 @@ As founding AI lead, I own everything about the conversation, from the experienc
 ## Key decisions
 
 - **Replaced intent routing with a hybrid architecture.** We first planned to classify each message into an intent and route it. It soon became clear that an exhaustive list of intents would not keep up with how people actually ask about money. I changed that part of the architecture to a mix of graph-based flows and an agentic approach. It was one of the most consequential calls in the build.
-- **Adopted type-safe structured model calls early.** I moved us to a type-safe framework for structured model calls while it was still new, because it helped on both cost and latency. About half of our model calls now go through it.
+- **Adopted a fast "System 1" model early.** Many steps in a conversation are quick decisions that don't need a large LLM. I brought in a fast, lightweight model for those while it was still new, because it helped on both cost and latency. About half of our model calls now go to it instead of a large LLM.
 - **Chose the stack on evidence, and changed it when the evidence changed.** This was the first time I picked the vendors for an entire architecture, such as the model router and the long-term memory store, so I compared the alternatives on their differences, strengths and risks before committing. When my own tests showed the router adding around a second of latency, more than its published figures suggested, I planned a move to a faster one. The vendor's own later figures confirmed the overhead.
 
 ## How we measured it
