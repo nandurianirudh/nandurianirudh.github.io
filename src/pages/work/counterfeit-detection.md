@@ -46,3 +46,5 @@ The brand protection team investigated flagged serials with the vendors concerne
 
 - Expert review time for a batch of five serial numbers fell from **~60 minutes to ~5**, about **90%** less.
 - An estimated **~$10M** in business losses prevented.
+
+*On the ~$10M figure: it is a deliberately conservative number. The client's wider estimated losses from counterfeits were far larger, so I quote only the slice I can stand behind.*

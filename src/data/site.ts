@@ -57,7 +57,8 @@ export const experience: Role[] = [
       'Built the AI function from scratch for a conversational personal finance agent, taken from concept to beta in ~6 months. I lead a team of 5.',
     points: [
       'Own the capability roadmap for a modular agent, deciding which finance features, such as affordability, launch first',
-      'Created evaluation sets for answer accuracy, routing and guardrails as a quality baseline before beta',
+      'Created evaluation sets for answer accuracy, routing and guardrails; the agent passes 85%+ of evals in beta',
+      'In beta with ~200 rotating users, at an average of ~5 to 6 seconds per conversational turn',
       'Chose an LLM per task to balance quality, latency and cost, without depending on a single vendor',
       'Put guardrails and PII masking in place so personal bank data is masked before every LLM call',
     ],
