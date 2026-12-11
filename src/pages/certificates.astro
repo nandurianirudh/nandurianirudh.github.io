@@ -1,25 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import { person, certificates } from '../data/site';
+const sections = ['Work', 'Extracurricular and academic'] as const;
 ---
 <Base title={`Certificates and awards · ${person.name}`} description={`Awards, course certificates and other credentials of ${person.name}.`}>
   <div class="mx-auto max-w-4xl px-5 pt-14 pb-24">
     <a href="/" class="text-sm text-muted hover:text-ink">← Home</a>
     <h1 class="mt-6 text-4xl font-semibold tracking-tight">Certificates and awards</h1>
-    <p class="mt-4 text-muted">The original documents behind the claims on this site. Each opens as a PDF.</p>
-    {certificates.map((g) => (
-      <section class="mt-12">
-        <h2 class="text-sm font-medium uppercase tracking-widest text-accent">{g.group}</h2>
-        <ul class="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
-          {g.items.map((c) => (
-            <li>
-              <a href={c.file} class="flex items-center justify-between gap-4 px-5 py-4 hover:bg-accent-soft/60">
-                <span><span class="font-medium">{c.title}</span><span class="block text-sm text-muted">{c.org}</span></span>
-                <span class="shrink-0 text-xs font-medium text-muted">PDF ↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+    <p class="mt-4 text-muted">The original documents behind the claims on this site.</p>
+    <nav class="mt-6 flex gap-3 text-sm" aria-label="Sections">
+      {sections.map((s) => <a href={`#${s.split(' ')[0].toLowerCase()}`} class="rounded-full border border-line bg-white px-4 py-1.5 hover:border-ink">{s}</a>)}
+    </nav>
+    {sections.map((sec) => (
+      <section id={sec.split(' ')[0].toLowerCase()} class="mt-14 scroll-mt-20">
+        <h2 class="text-2xl font-semibold tracking-tight">{sec}</h2>
+        {certificates.filter((g) => g.section === sec).map((g) => (
+          <div class="mt-8">
+            <h3 class="text-sm font-medium uppercase tracking-widest text-accent">{g.group}</h3>
+            <ul class="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+              {g.items.map((c) => (
+                <li>
+                  <a href={c.file} class="flex items-center justify-between gap-4 px-5 py-4 hover:bg-accent-soft/60">
+                    <span><span class="font-medium">{c.title}</span><span class="block text-sm text-muted">{c.org}</span></span>
+                    <span class="shrink-0 text-xs font-medium text-muted">{c.file.endsWith('.pdf') ? 'PDF ↗' : 'Link ↗'}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     ))}
   </div>

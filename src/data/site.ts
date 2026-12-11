@@ -1,7 +1,8 @@
 // Single source for links and shared content. Edit here, not in the pages.
 
 export const person = {
-  name: 'Anirudh Nanduri',
+  name: 'Nanduri VPS Anirudh',
+  shortName: 'Anirudh Nanduri',
   legalName: 'Nanduri Venkata Phani Sai Anirudh',
   pressName: 'Nanduri V P S Anirudh',
   role: 'AI Product Manager',
@@ -30,7 +31,7 @@ export const press = [
 ];
 
 export const proofStats = [
-  { value: '6+', label: 'years building ML and analytics products' },
+  { value: '5+', label: 'years building ML, analytics and AI products' },
   { value: '~$10M', label: 'estimated loss prevented by a counterfeit detection product' },
   { value: 'Top 20%', label: 'of data scientists in Accenture’s 2023 global assessment' },
   { value: '450+', label: 'colleagues trained in AI/ML, SQL and Excel' },
@@ -56,7 +57,8 @@ export const experience: Role[] = [
       'Built the AI function from scratch for a conversational personal finance agent, taken from concept to beta in ~6 months. I lead a team of 5.',
     points: [
       'Own the capability roadmap for a modular agent, deciding which finance features, such as affordability, launch first',
-      'Created evaluation sets for answer accuracy, routing and guardrails as a quality baseline before beta',
+      'Created evaluation sets for answer accuracy, routing and guardrails; the agent passes 85%+ of evals in beta',
+      'In beta with ~200 rotating users, at an average of ~5 to 6 seconds per conversational turn',
       'Chose an LLM per task to balance quality, latency and cost, without depending on a single vendor',
       'Put guardrails and PII masking in place so personal bank data is masked before every LLM call',
     ],
@@ -66,7 +68,7 @@ export const experience: Role[] = [
     title: 'MBA, E-commerce and Digital Leadership',
     dates: '2024 to 2026',
     logo: '/img/logos/bitsom_logo.png',
-    summary: 'Valedictorian for best academic performance, Class of 2026.',
+    summary: 'Class of 2026.',
     points: [
       'Business Analytics intern at Galderma India: sped up secondary sales validation 4 to 5x by automating ERP data extraction with SKU mapping',
       'Vice President, Clubs: elected by 316 peers; ran governance for 17 clubs and 261 members',
@@ -167,21 +169,23 @@ export const testimonials = [
 ];
 
 export const recognition = [
+  { home: true, title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration. One of 6 workplace awards and 5 leadership recognitions across Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf' },
+  { home: true, title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.' },
+  { home: true, title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', proof: '/docs/accolades/Ai2i_Letter.pdf' },
   { title: 'Valedictorian', org: 'BITS School of Management, Class of 2026', note: 'For best academic performance in the graduating class of 157.', proof: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani', proofLabel: 'Press coverage' },
-  { title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.' },
-  { title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration. One of 6 workplace awards and 5 leadership recognitions across Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf' },
-  { title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', proof: '/docs/accolades/Ai2i_Letter.pdf' },
   { title: 'Torch Bearer', org: 'BRIDGEi2i', note: 'For exemplary leadership.', proof: '/docs/accolades/BU_Torch_Bearer.pdf' },
   { title: 'Published research', org: 'International Journal of Modern Engineering and Research Technology', note: 'Paper written with a DRDO scientist, published in the journal’s 2018 conference special issue.', proof: '/docs/accolades/Research_Paper.pdf' },
 ];
 
 export type Doc = { title: string; org: string; file: string };
 
-export const certificates: { group: string; items: Doc[] }[] = [
+// Two sections on /certificates: work first, then extracurricular and academic.
+
+export const certificates: { section: 'Work' | 'Extracurricular and academic'; group: string; items: Doc[] }[] = [
   {
-    group: 'Awards and recognition',
+    section: 'Work',
+    group: 'Workplace awards and recognition',
     items: [
-      { title: 'Merit List Certificate', org: 'BITSoM', file: '/docs/accolades/MERIT_LIST_CERTIFICATE.pdf' },
       { title: 'Teaching and Mentoring', org: 'Accenture', file: '/docs/accolades/ACN_Teaching_Certificate.pdf' },
       { title: 'Actively Innovate', org: 'Accenture', file: '/docs/accolades/Actively_Innovate_Award.pdf' },
       { title: 'Care Deeply', org: 'Accenture', file: '/docs/accolades/Care_Deeply_Award.pdf' },
@@ -195,19 +199,16 @@ export const certificates: { group: string; items: Doc[] }[] = [
       { title: 'MMM Team Award', org: 'BRIDGEi2i', file: '/docs/accolades/MMM_Team_Award.pdf' },
       { title: 'SCaLa Annual Award', org: 'BRIDGEi2i', file: '/docs/accolades/ScaLa_Annual_Award.pdf' },
       { title: 'Spot Award', org: 'BRIDGEi2i', file: '/docs/accolades/Spot_Award.pdf' },
-      { title: 'Published research paper', org: 'International Journal of Modern Engineering and Research Technology (2018 conference special issue)', file: '/docs/accolades/Research_Paper.pdf' },
     ],
   },
   {
-    group: 'Courses',
+    section: 'Work',
+    group: 'Courses and certifications',
     items: [
       { title: 'Generative AI with LLMs', org: 'DeepLearning.AI and AWS', file: '/docs/course_certificates/aws_deeplearning_genai_llm.pdf' },
       { title: 'Introduction to LLMs', org: 'Google Cloud', file: '/docs/course_certificates/gcp_introduction_llm.pdf' },
       { title: 'Data Science Professional Certificate', org: 'IBM', file: '/docs/course_certificates/IBM_data_science.pdf' },
       { title: 'Spark Specialization', org: 'IBM', file: '/docs/course_certificates/IBM_spark_specialization.pdf' },
-      { title: 'Python for Everybody', org: 'University of Michigan', file: '/docs/course_certificates/Michigan_Python_specialization.pdf' },
-      { title: 'ChatGPT for Excel', org: 'Coursera', file: '/docs/course_certificates/coursera_chatgpt_beginners_excel.pdf' },
-      { title: 'Pre-MBA Statistics', org: 'IIM Ahmedabad', file: '/docs/course_certificates/IIMA_premba_statistics.pdf' },
       { title: 'Financial Accounting', org: 'HBS Online', file: '/docs/course_certificates/HBS_Financial_Accounting_Certificate.pdf' },
       { title: 'Finance', org: 'HBS Online', file: '/docs/course_certificates/HBS_Finance_Certificate_Exam_2.pdf' },
       { title: 'Mathematics for Management', org: 'HBS Online', file: '/docs/course_certificates/HBS_Mathematics_for_Management_Certificate.pdf' },
@@ -222,6 +223,7 @@ export const certificates: { group: string; items: Doc[] }[] = [
     ],
   },
   {
+    section: 'Work',
     group: 'Internships',
     items: [
       { title: 'Internship', org: 'Defence Research and Development Laboratory (DRDL)', file: '/docs/internship/DRDL_Internship_Certificate.pdf' },
@@ -229,7 +231,17 @@ export const certificates: { group: string; items: Doc[] }[] = [
     ],
   },
   {
-    group: 'Leadership and extracurricular',
+    section: 'Extracurricular and academic',
+    group: 'Academic',
+    items: [
+      { title: 'Valedictorian, Class of 2026', org: 'BITS School of Management (press coverage)', file: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani' },
+      { title: 'Merit List Certificate', org: 'BITS School of Management', file: '/docs/accolades/MERIT_LIST_CERTIFICATE.pdf' },
+      { title: 'Published research paper', org: 'International Journal of Modern Engineering and Research Technology (2018 conference special issue)', file: '/docs/accolades/Research_Paper.pdf' },
+    ],
+  },
+  {
+    section: 'Extracurricular and academic',
+    group: 'College leadership and activities',
     items: [
       { title: 'Global Leaders’ Forum', org: 'PSG College of Technology', file: '/docs/extra_curricular/GLF_Certificates.pdf' },
       { title: 'Model United Nations awards', org: 'Various', file: '/docs/extra_curricular/MUN_Awards.pdf' },
