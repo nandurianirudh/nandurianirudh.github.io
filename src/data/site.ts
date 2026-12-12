@@ -171,7 +171,7 @@ export const testimonials = [
 
 export const recognition = [
   { home: true, title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration. One of 6 workplace awards and 5 leadership recognitions across Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf' },
-  { home: true, title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.', badges: [{ src: '/img/badges/top_ds_june_2023.png', alt: 'Accenture Top Data Scientist badge, June 2023' }, { src: '/img/badges/top_ds_elite.png', alt: 'Accenture Top Data Scientist Elite badge' }] },
+  { home: true, title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.', badges: [{ src: '/img/badges/top_ds_elite.png', alt: 'Accenture Top Data Scientist Elite badge' }] },
   { home: true, title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', proof: '/docs/accolades/Ai2i_Letter.pdf' },
   { title: 'Valedictorian', org: 'BITS School of Management, Class of 2026', note: 'For best academic performance in the graduating class of 157.', proof: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani', proofLabel: 'Press coverage' },
   { title: 'Torch Bearer', org: 'BRIDGEi2i', note: 'For exemplary leadership.', proof: '/docs/accolades/BU_Torch_Bearer.pdf' },
