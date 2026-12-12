@@ -36,7 +36,7 @@ const jsonLd = {
   sameAs: [person.linkedin, person.github],
   subjectOf: press.map((p) => ({ '@type': 'NewsArticle', headline: p.title, url: p.url, publisher: { '@type': 'Organization', name: p.outlet } })),
 };
-------
+---
 <!doctype html>
 <html lang="en">
   <head>
