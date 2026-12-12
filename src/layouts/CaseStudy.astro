@@ -30,7 +30,7 @@ const fm = frontmatter;
       <slot />
     </div>
 
-    <p class="mt-14 rounded-2xl bg-accent-soft p-5 text-sm text-ink/80">Client names and some figures are withheld for confidentiality. Happy to walk through the details in a conversation.</p>
+    <p class="mt-14 rounded-2xl bg-accent-soft p-5 text-sm text-ink/80">{fm.note ?? 'Client names and some figures are withheld for confidentiality. Happy to walk through the details in a conversation.'}</p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="/#work" class="rounded-full border border-line bg-white px-5 py-2 text-sm font-medium hover:border-ink">More case studies</a>
       <a href={`mailto:${person.email}`} class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-accent">Get in touch</a>
