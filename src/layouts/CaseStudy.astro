@@ -3,8 +3,21 @@ import Base from './Base.astro';
 import { person } from '../data/site';
 const { frontmatter } = Astro.props;
 const fm = frontmatter;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const mdPath = Astro.url.pathname.replace(/\/$/, '') + '.md';
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: fm.title,
+  description: fm.summary,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  author: { '@id': new URL('/#person', Astro.site).toString(), '@type': 'Person', name: person.name, url: Astro.site?.toString() },
+  about: fm.short,
+  keywords: fm.tags.join(', '),
+};
 ---
-<Base title={`${fm.title} · ${person.name}`} description={fm.summary}>
+<Base title={`${fm.title} · ${person.name}`} description={fm.summary} jsonLd={articleLd} markdownAlt={mdPath}>
   <article class="mx-auto max-w-3xl px-5 pt-14 pb-20">
     <a href="/#work" class="text-sm text-muted hover:text-ink">← All work</a>
     <p class="mt-8 text-sm font-medium uppercase tracking-widest text-accent">{fm.company} · {fm.period}</p>
