@@ -31,7 +31,7 @@ export const press = [
 ];
 
 export const proofStats = [
-  { value: '5+', label: 'years building ML, analytics and AI products' },
+  { value: '6+', label: 'years building ML, analytics and AI products' },
   { value: '~$10M', label: 'estimated loss prevented by a counterfeit detection product' },
   { value: 'Top 20%', label: 'of data scientists in Accenture’s 2023 global assessment' },
   { value: '450+', label: 'colleagues trained in AI/ML, SQL and Excel' },
