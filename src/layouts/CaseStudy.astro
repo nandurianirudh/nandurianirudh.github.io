@@ -3,8 +3,21 @@ import Base from './Base.astro';
 import { person } from '../data/site';
 const { frontmatter } = Astro.props;
 const fm = frontmatter;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const mdPath = Astro.url.pathname.replace(/\/$/, '') + '.md';
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: fm.title,
+  description: fm.summary,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  author: { '@id': new URL('/#person', Astro.site).toString(), '@type': 'Person', name: person.name, url: Astro.site?.toString() },
+  about: fm.short,
+  keywords: fm.tags.join(', '),
+};
 ---
-<Base title={`${fm.title} · ${person.name}`} description={fm.summary}>
+<Base title={`${fm.title} · ${person.name}`} description={fm.summary} jsonLd={articleLd} markdownAlt={mdPath}>
   <article class="mx-auto max-w-3xl px-5 pt-14 pb-20">
     <a href="/#work" class="text-sm text-muted hover:text-ink">← All work</a>
     <p class="mt-8 text-sm font-medium uppercase tracking-widest text-accent">{fm.company} · {fm.period}</p>
@@ -30,7 +43,7 @@ const fm = frontmatter;
       <slot />
     </div>
 
-    <p class="mt-14 rounded-2xl bg-accent-soft p-5 text-sm text-ink/80">Client names and some figures are withheld for confidentiality. Happy to walk through the details in a conversation.</p>
+    <p class="mt-14 rounded-2xl bg-accent-soft p-5 text-sm text-ink/80">{fm.note ?? 'Client names and some figures are withheld for confidentiality. Happy to walk through the details in a conversation.'}</p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="/#work" class="rounded-full border border-line bg-white px-5 py-2 text-sm font-medium hover:border-ink">More case studies</a>
       <a href={`mailto:${person.email}`} class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-accent">Get in touch</a>

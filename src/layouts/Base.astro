@@ -3,31 +3,40 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { person } from '../data/site';
+import { person, press } from '../data/site';
 
-interface Props { title?: string; description?: string; path?: string }
+interface Props { title?: string; description?: string; path?: string; jsonLd?: Record<string, unknown>; markdownAlt?: string }
 const {
   title = `${person.name} · ${person.role}`,
   description = `${person.name} is an AI product manager and Founding AI Lead: more than half a decade of ML and analytics for Fortune 100 and 500 clients at Accenture and BRIDGEi2i, now building LLM agents, evals and guardrails. MBA, BITSoM.`,
+  jsonLd: pageJsonLd,
+  markdownAlt,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).toString(),
   name: person.name,
-  alternateName: [person.shortName, person.legalName, person.pressName],
-  jobTitle: person.role,
+  alternateName: [person.shortName, 'Nanduri Anirudh', person.pressName, person.legalName],
+  jobTitle: person.current.title,
+  worksFor: { '@type': 'Organization', name: person.current.org, url: person.current.url },
   alumniOf: [
+    { '@type': 'Organization', name: 'Accenture' },
+    { '@type': 'Organization', name: 'BRIDGEi2i Analytics Solutions' },
     { '@type': 'CollegeOrUniversity', name: 'BITS School of Management (BITSoM)' },
     { '@type': 'CollegeOrUniversity', name: 'PSG College of Technology' },
   ],
+  knowsAbout: ['AI product management', 'LLM agents', 'Evals', 'Guardrails', 'RAG', 'Machine learning', 'Analytics'],
+  homeLocation: { '@type': 'Place', name: person.location },
   award: 'Valedictorian, BITSoM Class of 2026',
   url: Astro.site?.toString(),
   image: new URL('/img/profile.webp', Astro.site).toString(),
   sameAs: [person.linkedin, person.github],
+  subjectOf: press.map((p) => ({ '@type': 'NewsArticle', headline: p.title, url: p.url, publisher: { '@type': 'Organization', name: p.outlet } })),
 };
----
+------
 <!doctype html>
 <html lang="en">
   <head>
@@ -50,7 +59,10 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text profile for AI agents" />
+    {markdownAlt && <link rel="alternate" type="text/markdown" href={markdownAlt} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {pageJsonLd && <script type="application/ld+json" set:html={JSON.stringify(pageJsonLd)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="min-h-screen font-sans antialiased">

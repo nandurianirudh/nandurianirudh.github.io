@@ -136,6 +136,7 @@ export const builds = [
       'A full-stack personal finance tracker with live prices from market and broker APIs, scheduled refreshes and a Next.js dashboard on a FastAPI and Postgres backend.',
     tags: ['Full stack', 'Fintech', 'APIs'],
     ai: false,
+    hidden: true, // Hidden until the tracker is updated.
     short: 'a full-stack personal finance app with live market and broker data.',
     repo: 'https://github.com/nandurianirudh/networthsite',
   },
@@ -170,11 +171,11 @@ export const testimonials = [
 
 export const recognition = [
   { home: true, title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration. One of 6 workplace awards and 5 leadership recognitions across Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf' },
-  { home: true, title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.' },
+  { home: true, title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.', badges: [{ src: '/img/badges/top_ds_june_2023.png', alt: 'Accenture Top Data Scientist badge, June 2023' }, { src: '/img/badges/top_ds_elite.png', alt: 'Accenture Top Data Scientist Elite badge' }] },
   { home: true, title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', proof: '/docs/accolades/Ai2i_Letter.pdf' },
   { title: 'Valedictorian', org: 'BITS School of Management, Class of 2026', note: 'For best academic performance in the graduating class of 157.', proof: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani', proofLabel: 'Press coverage' },
   { title: 'Torch Bearer', org: 'BRIDGEi2i', note: 'For exemplary leadership.', proof: '/docs/accolades/BU_Torch_Bearer.pdf' },
-  { title: 'Published research', org: 'International Journal of Modern Engineering and Research Technology', note: 'Paper written with a DRDO scientist, published in the journal’s 2018 conference special issue.', proof: '/docs/accolades/Research_Paper.pdf' },
+  { title: 'Published research', org: 'International Journal of Modern Engineering and Research Technology', note: 'Paper written with a DRDO scientist, published in the journal’s 2018 conference special issue.', proof: 'https://web.archive.org/web/20200713095816if_/http://www.ijmert.org/Publications/JMERT-SPD-D105.pdf', proofLabel: 'Archived original' },
 ];
 
 export type Doc = { title: string; org: string; file: string };
