@@ -8,6 +8,7 @@ const cases = work
   .sort((a, b) => a.order - b.order);
 
 const logos = [
+  { src: '/img/logos/kyfr_logo.png', alt: 'KYFR' },
   { src: '/img/logos/acn_logo.png', alt: 'Accenture' },
   { src: '/img/logos/bridgei2i_logo.jpeg', alt: 'BRIDGEi2i' },
   { src: '/img/logos/bitsom_logo.png', alt: 'BITS School of Management' },
@@ -149,7 +150,7 @@ const logos = [
           </article>
         ))}
       </div>
-      {builds.filter((b) => !b.ai).map((b) => (
+      {builds.filter((b) => !b.ai && !b.hidden).map((b) => (
         <p class="mt-8 text-sm text-slate-300" data-reveal>Also built: <span class="font-medium text-white">{b.title}</span>, {b.short} <a href={b.repo} class="font-medium text-indigo-300 hover:text-white">Code on GitHub →</a></p>
       ))}
     </div>
@@ -171,6 +172,7 @@ const logos = [
             <p class="text-sm text-muted">{r.org}</p>
             <h3 class="mt-2 text-xl font-semibold tracking-tight">{r.title}</h3>
             <p class="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{r.note}</p>
+            {r.badges && <div class="mt-5 flex items-center gap-4">{r.badges.map((b: { src: string; alt: string }) => <img src={b.src} alt={b.alt} class="h-16 w-auto" loading="lazy" />)}</div>}
             {r.proof && <a href={r.proof} class="mt-5 text-sm font-medium text-accent hover:text-ink">{r.proofLabel ?? 'View certificate'} ↗</a>}
           </li>
         ))}
