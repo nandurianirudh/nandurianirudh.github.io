@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { person, certificates } from '../data/site';
 const sections = ['Work', 'Extracurricular and academic'] as const;
+// First-page preview of each PDF, generated into public/img/cert_thumbs/.
+const thumb = (f: string) => (f.endsWith('.pdf') ? `/img/cert_thumbs/${f.split('/').pop()!.replace('.pdf', '.webp')}` : null);
 ---
 <Base title={`Certificates and awards · ${person.name}`} description={`Awards, course certificates and other credentials of ${person.name}.`}>
-  <div class="mx-auto max-w-4xl px-5 pt-14 pb-24">
+  <div class="mx-auto max-w-5xl px-5 pt-14 pb-24">
     <a href="/" class="text-sm text-muted hover:text-ink">← Home</a>
     <h1 class="mt-6 text-4xl font-semibold tracking-tight">Certificates and awards</h1>
     <p class="mt-4 text-muted">The original documents behind the claims on this site.</p>
@@ -17,12 +19,17 @@ const sections = ['Work', 'Extracurricular and academic'] as const;
         {certificates.filter((g) => g.section === sec).map((g) => (
           <div class="mt-8">
             <h3 class="text-sm font-medium uppercase tracking-widest text-accent">{g.group}</h3>
-            <ul class="mt-4 divide-y divide-line rounded-2xl border border-line bg-white">
+            <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {g.items.map((c) => (
                 <li>
-                  <a href={c.file} class="flex items-center justify-between gap-4 px-5 py-4 hover:bg-accent-soft/60">
-                    <span><span class="font-medium">{c.title}</span><span class="block text-sm text-muted">{c.org}</span></span>
-                    <span class="shrink-0 text-xs font-medium text-muted">{c.file.endsWith('.pdf') ? 'PDF ↗' : 'Link ↗'}</span>
+                  <a href={c.file} class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
+                    {thumb(c.file)
+                      ? <div class="aspect-[4/3] overflow-hidden border-b border-line bg-paper"><img src={thumb(c.file)} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-[1.03]" /></div>
+                      : <div class="flex aspect-[4/3] items-center justify-center border-b border-line bg-accent-soft text-sm font-medium text-accent">Read online ↗</div>}
+                    <div class="flex flex-1 flex-col p-3">
+                      <p class="text-sm font-medium leading-snug">{c.title}</p>
+                      <p class="mt-0.5 text-xs text-muted">{c.org}</p>
+                    </div>
                   </a>
                 </li>
               ))}
