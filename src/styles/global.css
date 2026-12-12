@@ -41,3 +41,6 @@ body { background: var(--color-paper); color: var(--color-ink); }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   * { transition-duration: 0s !important; }
 }
+
+/* Discourage drag-to-save and long-press save on images (right-click and text selection still work) */
+img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }

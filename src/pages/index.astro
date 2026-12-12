@@ -172,8 +172,8 @@ const logos = [
             {(r.preview || r.badges) && (
               <div class="flex aspect-[16/9] items-center justify-center overflow-hidden border-b border-line bg-white">
                 {r.preview
-                  ? <img src={r.preview} alt={`Preview of the ${r.title} certificate`} loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
-                  : <img src={r.badges[0].src} alt={r.badges[0].alt} loading="lazy" decoding="async" class="h-3/4 w-auto" />}
+                  ? <img src={r.preview} alt={`Preview of the ${r.title} certificate`} loading="lazy" decoding="async" draggable="false" class="h-full w-full object-cover object-top" />
+                  : <img src={r.badges[0].src} alt={r.badges[0].alt} loading="lazy" decoding="async" draggable="false" class="h-3/4 w-auto" />}
               </div>
             )}
             <div class="flex flex-1 flex-col p-7">

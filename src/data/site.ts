@@ -170,15 +170,17 @@ export const testimonials = [
 ];
 
 export const recognition = [
-  { home: true, title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration. One of 6 workplace awards and 5 leadership recognitions across Accenture and BRIDGEi2i.', proof: '/docs/accolades/cool_collaborator_star_award.pdf', preview: '/img/cert_thumbs/cool_collaborator_star_award.webp' },
+  { home: true, title: 'STAR and Cool Collaborator', org: 'Accenture', note: 'For standout delivery and collaboration. One of 6 workplace awards and 5 leadership recognitions across Accenture and BRIDGEi2i.', preview: '/img/cert_thumbs/cool_collaborator_star_award.webp' },
   { home: true, title: 'Top 20% of data scientists', org: 'Accenture, 2023', note: 'Ranked in the top 20% in Accenture’s global Applied Intelligence assessment.', badges: [{ src: '/img/badges/top_ds_elite.png', alt: 'Accenture Top Data Scientist Elite badge' }] },
-  { home: true, title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', proof: '/docs/accolades/Ai2i_Letter.pdf', preview: '/img/cert_thumbs/Ai2i_Letter.webp' },
+  { home: true, title: 'Ai2i Icon', org: 'BRIDGEi2i', note: 'For excellence in AI/ML skills and building the firm’s capability.', preview: '/img/cert_thumbs/Ai2i_Letter.webp' },
   { title: 'Valedictorian', org: 'BITS School of Management, Class of 2026', note: 'For best academic performance in the graduating class of 157.', proof: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani', proofLabel: 'Press coverage' },
-  { title: 'Torch Bearer', org: 'BRIDGEi2i', note: 'For exemplary leadership.', proof: '/docs/accolades/BU_Torch_Bearer.pdf' },
+  { title: 'Torch Bearer', org: 'BRIDGEi2i', note: 'For exemplary leadership.' },
   { title: 'Published research', org: 'International Journal of Modern Engineering and Research Technology', note: 'Paper written with a DRDO scientist, published in the journal’s 2018 conference special issue.', proof: 'https://web.archive.org/web/20200713095816if_/http://www.ijmert.org/Publications/JMERT-SPD-D105.pdf', proofLabel: 'Archived original' },
 ];
 
-export type Doc = { title: string; org: string; file: string };
+// `file` is the source document's name; only its watermarked preview is published.
+// `link` (optional) is a public page to open instead, such as press coverage or an archive.
+export type Doc = { title: string; org: string; file: string; link?: string };
 
 // Two sections on /certificates: work first, then extracurricular and academic.
 
@@ -237,7 +239,7 @@ export const certificates: { section: 'Work' | 'Extracurricular and academic'; g
     items: [
       { title: 'Valedictorian, Class of 2026', org: 'BITS School of Management (press coverage)', file: 'https://www.freepressjournal.in/education/bitsom-convocation-2026-51-women-among-157-graduates-master-your-mind-before-you-manage-others-says-smriti-irani' },
       { title: 'Merit List Certificate', org: 'BITS School of Management', file: '/docs/accolades/MERIT_LIST_CERTIFICATE.pdf' },
-      { title: 'Published research paper', org: 'International Journal of Modern Engineering and Research Technology (2018 conference special issue)', file: '/docs/accolades/Research_Paper.pdf' },
+      { title: 'Published research paper', org: 'International Journal of Modern Engineering and Research Technology (2018 conference special issue)', file: '/docs/accolades/Research_Paper.pdf', link: 'https://web.archive.org/web/20200713095816if_/http://www.ijmert.org/Publications/JMERT-SPD-D105.pdf' },
     ],
   },
   {

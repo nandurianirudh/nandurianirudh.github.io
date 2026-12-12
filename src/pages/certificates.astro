@@ -9,7 +9,7 @@ const thumb = (f: string) => (f.endsWith('.pdf') ? `/img/cert_thumbs/${f.split('
   <div class="mx-auto max-w-5xl px-5 pt-14 pb-24">
     <a href="/" class="text-sm text-muted hover:text-ink">← Home</a>
     <h1 class="mt-6 text-4xl font-semibold tracking-tight">Certificates and awards</h1>
-    <p class="mt-4 text-muted">The original documents behind the claims on this site.</p>
+    <p class="mt-4 text-muted">Previews of the documents behind the claims on this site.</p>
     <nav class="mt-6 flex gap-3 text-sm" aria-label="Sections">
       {sections.map((s) => <a href={`#${s.split(' ')[0].toLowerCase()}`} class="rounded-full border border-line bg-white px-4 py-1.5 hover:border-ink">{s}</a>)}
     </nav>
@@ -22,15 +22,22 @@ const thumb = (f: string) => (f.endsWith('.pdf') ? `/img/cert_thumbs/${f.split('
             <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {g.items.map((c) => (
                 <li>
-                  <a href={c.file} class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg">
-                    {thumb(c.file)
-                      ? <div class="aspect-[4/3] overflow-hidden border-b border-line bg-paper"><img src={thumb(c.file)} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition group-hover:scale-[1.03]" /></div>
-                      : <div class="flex aspect-[4/3] items-center justify-center border-b border-line bg-accent-soft text-sm font-medium text-accent">Read online ↗</div>}
-                    <div class="flex flex-1 flex-col p-3">
-                      <p class="text-sm font-medium leading-snug">{c.title}</p>
-                      <p class="mt-0.5 text-xs text-muted">{c.org}</p>
-                    </div>
-                  </a>
+                  {(() => {
+                    const href = c.link ?? (c.file.endsWith('.pdf') ? null : c.file);
+                    const Tag = href ? 'a' : 'div';
+                    return (
+                      <Tag href={href ?? undefined} class:list={['group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white', href && 'transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg']}>
+                        {thumb(c.file)
+                          ? <div class="aspect-[4/3] overflow-hidden border-b border-line bg-paper"><img src={thumb(c.file)} alt={`Preview of ${c.title}`} loading="lazy" decoding="async" draggable="false" class="h-full w-full object-cover object-top" /></div>
+                          : <div class="flex aspect-[4/3] items-center justify-center border-b border-line bg-accent-soft text-sm font-medium text-accent">Read online ↗</div>}
+                        <div class="flex flex-1 flex-col p-3">
+                          <p class="text-sm font-medium leading-snug">{c.title}</p>
+                          <p class="mt-0.5 text-xs text-muted">{c.org}</p>
+                          {href && thumb(c.file) && <p class="mt-1 text-xs font-medium text-accent">View online ↗</p>}
+                        </div>
+                      </Tag>
+                    );
+                  })()}
                 </li>
               ))}
             </ul>
