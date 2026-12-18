@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://nandurianirudh.github.io',
+  site: 'https://nandurianirudh.com',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
