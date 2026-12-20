@@ -5,10 +5,10 @@ const sections = ['Work', 'Extracurricular and academic'] as const;
 // First-page preview of each PDF, generated into public/img/cert_thumbs/.
 const thumb = (f: string) => (f.endsWith('.pdf') ? `/img/cert_thumbs/${f.split('/').pop()!.replace('.pdf', '.webp')}` : null);
 ---
-<Base title={`Certificates and awards · ${person.name}`} description={`Awards, course certificates and other credentials of ${person.name}.`}>
+<Base title={`Awards and certificates · ${person.name}`} description={`Awards, course certificates and other credentials of ${person.name}.`}>
   <div class="mx-auto max-w-5xl px-5 pt-14 pb-24">
-    <a href="/" class="text-sm text-muted hover:text-ink">← Home</a>
-    <h1 class="mt-6 text-4xl font-semibold tracking-tight">Certificates and awards</h1>
+    <a href="/" class="text-sm font-medium text-muted hover:text-ink">← Home</a>
+    <h1 class="mt-6 text-4xl font-semibold tracking-tight">Awards and certificates</h1>
     <p class="mt-4 text-muted">Previews of the documents behind the claims on this site.</p>
     <nav class="mt-6 flex gap-3 text-sm" aria-label="Sections">
       {sections.map((s) => <a href={`#${s.split(' ')[0].toLowerCase()}`} class="rounded-full border border-line bg-white px-4 py-1.5 hover:border-ink">{s}</a>)}

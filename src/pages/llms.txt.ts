@@ -5,6 +5,10 @@ import { person, press, experience, builds, recognition } from '../data/site';
 const work = Object.entries(import.meta.glob('./work/*.md', { eager: true }) as Record<string, any>)
   .map(([f, m]) => ({ slug: f.slice(7, -3), ...m.frontmatter }))
   .sort((a, b) => a.order - b.order);
+const buildPages = Object.entries(import.meta.glob('./builds/*.md', { eager: true }) as Record<string, any>)
+  .map(([f, m]) => ({ slug: f.slice(9, -3), ...m.frontmatter }))
+  .sort((a, b) => a.order - b.order);
+const plain = (h: string) => h.replace(/<[^>]+>/g, '');
 
 export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => new URL(p, site).toString();
@@ -21,7 +25,8 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '## Experience',
     '',
-    ...experience.map((r) => `- ${r.title}, ${r.org} (${r.dates}). ${r.summary}`),
+    ...experience.map((r) => `- ${r.title}, ${r.org} (${r.dates}). ${plain(r.summary)}`),
+    `- Full timeline: ${u('/experience/')}`,
     '',
     '## Recognition',
     '',
@@ -34,19 +39,20 @@ export const GET: APIRoute = ({ site }) => {
     '- ML and analytics: recommender systems, forecasting, anomaly and fraud detection, marketing mix modelling, optimisation and simulation',
     '- Leadership: building an AI function from scratch, stakeholder alignment, PoCs to funded projects, training 450+ colleagues',
     '',
-    '## Side projects',
+    '## Builds (side projects)',
     '',
-    ...builds.filter((b: any) => !b.hidden).map((b) => `- ${b.title}: ${b.blurb} (${b.repo})`),
+    ...buildPages.map((w) => `- [${w.title}](${u(`/builds/${w.slug}.md`)}): ${w.summary} Live at ${w.live}.`),
+    ...builds.filter((b) => !b.hidden && !b.featured).map((b) => `- ${b.title}: ${b.blurb} (${b.repo})`),
     '',
     '## Links',
     '',
     `- Website: ${u('/')}`,
     `- Analytics profile: ${u('/analytics/')}`,
-    `- Certificates and awards: ${u('/certificates/')}`,
+    `- Experience: ${u('/experience/')}`,
+    `- Awards and certificates: ${u('/certificates/')}`,
     `- Resume (PDF): ${u(person.resumes.pm)}`,
     `- LinkedIn: ${person.linkedin}`,
     `- GitHub: ${person.github}`,
-    `- Email: ${person.email}`,
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

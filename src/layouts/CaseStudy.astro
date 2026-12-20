@@ -3,8 +3,21 @@ import Base from './Base.astro';
 import { person } from '../data/site';
 const { frontmatter } = Astro.props;
 const fm = frontmatter;
+const isBuild = fm.section === 'builds';
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const mdPath = Astro.url.pathname.replace(/\/$/, '') + '.md';
+
+// Next case study: job case studies first, then builds, each in their own order.
+const load = (mods: Record<string, any>) =>
+  Object.values(mods).map((m: any) => ({ ...m.frontmatter, url: m.url })).sort((a: any, b: any) => a.order - b.order);
+const all = [
+  ...load(import.meta.glob('../pages/work/*.md', { eager: true })),
+  ...load(import.meta.glob('../pages/builds/*.md', { eager: true })),
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
+const i = all.findIndex((c: any) => c.url.replace(/\/$/, '') === here);
+const next = all[(i + 1) % all.length];
+
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -18,17 +31,34 @@ const articleLd = {
 };
 ---
 <Base title={`${fm.title} · ${person.name}`} description={fm.summary} jsonLd={articleLd} markdownAlt={mdPath}>
-  <article class="mx-auto max-w-3xl px-5 pt-14 pb-20">
-    <a href="/#work" class="text-sm text-muted hover:text-ink">← All work</a>
-    <p class="mt-8 text-sm font-medium uppercase tracking-widest text-accent">{fm.company} · {fm.period}</p>
+  <article class="mx-auto max-w-3xl px-5 pt-12 pb-20">
+    <a href={isBuild ? '/#builds' : '/#work'} class="text-sm font-medium text-muted hover:text-ink">← {isBuild ? 'Builds' : 'Case studies'}</a>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      {fm.live && <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>Live</span>}
+      <p class="text-sm font-medium uppercase tracking-widest text-accent">{fm.company} · {fm.period}</p>
+    </div>
     <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{fm.title}</h1>
     <p class="mt-5 text-lg leading-relaxed text-muted">{fm.summary}</p>
 
-    <dl class="mt-10 flex flex-col gap-4 sm:flex-row">
+    {(fm.live || fm.repo) && (
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        {fm.live && <a href={fm.live} class="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white hover:bg-accent">Try it live ↗</a>}
+        {fm.repo && <a href={fm.repo} class="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium hover:border-ink">Code on GitHub</a>}
+        {fm.live && <span class="text-sm text-muted">{fm.live.replace('https://', '')}</span>}
+      </div>
+    )}
+
+    {fm.hero && (
+      <figure class="mt-10 overflow-hidden rounded-2xl border border-line bg-white shadow-xl shadow-slate-200/60">
+        <img src={fm.hero} alt={fm.heroAlt ?? ''} width="1440" height="900" class="w-full" fetchpriority="high" />
+      </figure>
+    )}
+
+    <dl class="mt-10 grid grid-cols-3 gap-3 sm:gap-4">
       {fm.metrics.map((m: { value: string; label: string }) => (
-        <div class="flex-1 rounded-2xl border border-line bg-white p-5">
-          <dt class="text-sm text-muted">{m.label}</dt>
-          <dd class="mt-1 text-3xl font-semibold tracking-tight">{m.value}</dd>
+        <div class="flex flex-col-reverse justify-end rounded-2xl border border-line bg-white p-3 sm:p-5">
+          <dt class="mt-1 text-xs text-muted sm:text-sm">{m.label}</dt>
+          <dd class="text-xl font-semibold tracking-tight sm:text-3xl">{m.value}</dd>
         </div>
       ))}
     </dl>
@@ -36,18 +66,28 @@ const articleLd = {
     <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-line py-5 text-sm sm:grid-cols-4">
       <div><dt class="text-muted">My role</dt><dd class="font-medium">{fm.role}</dd></div>
       <div><dt class="text-muted">Team</dt><dd class="font-medium">{fm.team}</dd></div>
-      <div class="col-span-2"><dt class="text-muted">Toolkit</dt><dd class="font-medium">{fm.tags.join(' · ')}</dd></div>
+      <div class="col-span-2"><dt class="text-muted">{isBuild ? 'Stack' : 'Toolkit'}</dt><dd class="font-medium">{fm.tags.join(' · ')}</dd></div>
     </dl>
 
-    <div class="prose prose-slate mt-10 max-w-none prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-2xl prose-a:text-accent">
+    <div class="prose prose-slate mt-10 max-w-none prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-2xl prose-a:text-accent prose-img:rounded-xl prose-img:border prose-img:border-line">
       <slot />
     </div>
 
-    <p class="mt-14 rounded-2xl bg-accent-soft p-5 text-sm text-ink/80">{fm.note ?? 'Client names and some figures are withheld for confidentiality. Happy to walk through the details in a conversation.'}</p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="/#work" class="rounded-full border border-line bg-white px-5 py-2 text-sm font-medium hover:border-ink">More case studies</a>
-      <a href={`mailto:${person.email}`} class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-accent">Get in touch</a>
+    <p class="mt-12 text-sm text-muted">{fm.note ?? 'Client names and some figures are withheld for confidentiality.'}</p>
+
+    {next && (
+      <a href={next.url} class="group mt-10 flex items-center justify-between gap-4 rounded-3xl border border-line bg-white p-6 transition hover:border-indigo-300 hover:shadow-lg">
+        <div>
+          <p class="text-sm text-muted">Next case study</p>
+          <p class="mt-1 text-lg font-semibold tracking-tight">{next.title}</p>
+          <p class="text-sm text-muted">{next.company} · {next.period}</p>
+        </div>
+        <span class="text-2xl text-accent transition group-hover:translate-x-1" aria-hidden="true">→</span>
+      </a>
+    )}
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={person.linkedin} class="rounded-full bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-accent">Message me on LinkedIn</a>
+      <a href={person.resumes.pm} class="rounded-full border border-line bg-white px-5 py-2 text-sm font-medium hover:border-ink">Resume (PDF)</a>
     </div>
-    <p class="mt-4 text-sm text-muted">Email: <span class="select-all font-medium text-ink">{person.email}</span></p>
   </article>
 </Base>
