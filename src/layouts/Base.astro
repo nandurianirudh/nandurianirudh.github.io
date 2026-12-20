@@ -5,15 +5,20 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { person, press } from '../data/site';
 
-interface Props { title?: string; description?: string; path?: string; jsonLd?: Record<string, unknown>; markdownAlt?: string }
+interface Props { title?: string; description?: string; shareDescription?: string; ogImage?: string; ogImageAlt?: string; path?: string; jsonLd?: Record<string, unknown>; markdownAlt?: string }
 const {
   title = `${person.name} · ${person.role}`,
-  description = `${person.name} is an AI product manager and Founding AI Lead: more than half a decade of ML and analytics for Fortune 100 and 500 clients at Accenture and BRIDGEi2i, now building LLM agents, evals and guardrails. MBA, BITSoM. Also known as Anirudh Nanduri and Nanduri Anirudh.`,
+  description = `${person.name} is an AI and Product professional and Founding AI Lead at KYFR, with more than half a decade of ML and analytics for Fortune 100 and 500 clients at Accenture and BRIDGEi2i, now building LLM agents, evals and guardrails. MBA, BITSoM. Also known as Anirudh Nanduri and Nanduri Anirudh.`,
+  ogImage: ogImagePath = '/og.jpg',
+  ogImageAlt = `${person.name}, ${person.role}`,
   jsonLd: pageJsonLd,
   markdownAlt,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.jpg', Astro.site);
+const ogImage = new URL(ogImagePath, Astro.site);
+// Short line for link previews (WhatsApp, LinkedIn). Pages with their own description use it as is.
+const shareDescription = Astro.props.shareDescription
+  ?? (Astro.props.description === undefined ? `${person.role}, ${person.current.title} at ${person.current.org}, building LLM agents, evals and guardrails.` : description);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -50,15 +55,17 @@ const jsonLd = {
     <meta name="theme-color" content="#fafaf7" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={shareDescription} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text profile for AI agents" />
     {markdownAlt && <link rel="alternate" type="text/markdown" href={markdownAlt} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

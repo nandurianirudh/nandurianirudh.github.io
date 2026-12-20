@@ -12,6 +12,8 @@ team: Solo build
 tags: [React, TypeScript, Python, FastAPI, Offline app, Vercel]
 live: https://saarathi.nandurianirudh.com
 repo: https://github.com/nandurianirudh/spiritual_companion
+ogImage: /img/og/saarathi.jpg
+ogImageAlt: "Saarathi: daily rites, step by step"
 hero: /img/builds/saarathi-home.webp
 heroAlt: "Saarathi home: the Panchangam for right now and the daily practices"
 metrics:
