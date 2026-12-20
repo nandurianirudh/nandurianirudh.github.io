@@ -6,14 +6,17 @@ Personal portfolio of Anirudh Nanduri, built with [Astro](https://astro.build) a
 
 | What | Where |
 |---|---|
-| Name, links, resume paths, stats, experience, AI builds, testimonials, certificates | `src/data/site.ts` |
-| Case studies (one Markdown file each) | `src/pages/work/*.md` |
+| Name, links, resume paths, stats, experience (home highlights and full timeline), builds, toolkit, testimonials, certificates | `src/data/site.ts` |
+| Job case studies (one Markdown file each) | `src/pages/work/*.md` |
+| Build case studies (one Markdown file each) | `src/pages/builds/*.md` |
+| Full experience timeline | `src/pages/experience.astro` |
+| Build screenshots | `public/img/builds/` |
 | Home page layout | `src/pages/index.astro` |
 | Analytics and data science page | `src/pages/analytics.astro` |
 | Resume PDFs | `public/resume/` |
 | Certificate PDFs | `public/docs/` |
 
-To add a case study, copy one of the files in `src/pages/work/`, change the front matter and `order`, and it appears on the home page automatically.
+To add a job case study, copy one of the files in `src/pages/work/`, change the front matter and `order`, and it appears on the home page automatically. To add a build, add an entry to `builds` in `src/data/site.ts` and a Markdown file in `src/pages/builds/` with `section: builds`.
 
 Search for `TODO(Anirudh)` for details still to fill in.
 

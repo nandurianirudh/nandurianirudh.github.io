@@ -1,32 +1,52 @@
 ---
 import { person } from '../data/site';
 const path = Astro.url.pathname;
-const links = [
-  { href: '/#work', label: 'Work' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#builds', label: 'AI builds' },
-  { href: '/#recognition', label: 'Recognition' },
-  { href: '/analytics/', label: 'Analytics' },
-  { href: '/#contact', label: 'Contact' },
+// Case studies and Builds jump to sections of the home page; Experience and Awards are pages of their own.
+const sections = [
+  { href: '/#work', label: 'Case studies', match: '/work/' },
+  { href: '/#builds', label: 'Builds', match: '/builds/' },
 ];
+const pages = [
+  { href: '/experience/', label: 'Experience', match: '/experience' },
+  { href: '/certificates/', label: 'Awards', match: '/certificates' },
+];
+const isActive = (m: string) => path.startsWith(m);
 ---
 <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5" aria-label="Main">
     <a href="/" class="font-semibold tracking-tight">{person.name}</a>
     <div class="flex items-center gap-1 sm:gap-2">
       <ul class="hidden items-center gap-1 md:flex">
-        {links.map((l) => (
-          <li><a href={l.href} class:list={['rounded-md px-3 py-1.5 text-sm text-muted hover:text-ink transition-colors', path.startsWith('/analytics') && l.href === '/analytics/' && 'text-ink font-medium']}>{l.label}</a></li>
+        {[...sections, ...pages].map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={isActive(l.match) ? 'page' : undefined}
+              class:list={[
+                'rounded-md px-3 py-1.5 text-sm transition-colors hover:text-ink',
+                isActive(l.match) ? 'font-medium text-ink underline decoration-accent decoration-2 underline-offset-8' : 'text-muted',
+              ]}
+            >{l.label}</a>
+          </li>
         ))}
       </ul>
+      <a href={person.linkedin} class="hidden rounded-md p-2 text-muted transition-colors hover:text-ink sm:inline-flex" aria-label="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg>
+      </a>
       <a href={person.resumes.pm} class="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-white hover:bg-accent transition-colors">Resume</a>
       <details class="relative md:hidden">
         <summary class="list-none cursor-pointer rounded-md p-2 text-muted hover:text-ink" aria-label="Open menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </summary>
-        <ul class="absolute right-0 mt-2 w-48 rounded-xl border border-line bg-white p-2 shadow-lg">
-          {links.map((l) => <li><a href={l.href} class="block rounded-md px-3 py-2 text-sm hover:bg-accent-soft">{l.label}</a></li>)}
-        </ul>
+        <div class="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-white p-2 shadow-xl">
+          <p class="px-3 pt-2 pb-1 text-xs font-medium uppercase tracking-widest text-muted">On the home page</p>
+          <ul>{sections.map((l) => <li><a href={l.href} class="block rounded-lg px-3 py-2.5 text-[15px] hover:bg-accent-soft">{l.label}</a></li>)}</ul>
+          <div class="my-1 border-t border-line"></div>
+          <p class="px-3 pt-2 pb-1 text-xs font-medium uppercase tracking-widest text-muted">Pages</p>
+          <ul>{pages.map((l) => <li><a href={l.href} class="block rounded-lg px-3 py-2.5 text-[15px] hover:bg-accent-soft">{l.label} →</a></li>)}</ul>
+          <div class="my-1 border-t border-line"></div>
+          <a href={person.linkedin} class="block rounded-lg px-3 py-2.5 text-[15px] hover:bg-accent-soft">LinkedIn ↗</a>
+        </div>
       </details>
     </div>
   </nav>

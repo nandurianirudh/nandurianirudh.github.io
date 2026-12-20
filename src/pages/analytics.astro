@@ -49,18 +49,17 @@ const tools = ['Python', 'SQL', 'Machine learning', 'Forecasting', 'Optimisation
 <Base title={`${person.name} · Analytics and Data Science`} description={`${person.name}: more than half a decade leading analytics and data science work at Accenture and BRIDGEi2i, from forecasting and marketing science to ML in production. MBA, BITSoM.`}>
   <section class="relative overflow-hidden">
     <div class="hero-glow pointer-events-none absolute -inset-20 -z-10" aria-hidden="true"></div>
-    <div class="mx-auto max-w-4xl px-5 pt-16 pb-16 md:pt-24">
-      <p class="text-sm font-medium uppercase tracking-widest text-accent">Analytics and data science</p>
+    <div class="mx-auto max-w-4xl px-5 pt-12 pb-16 md:pt-14">
+      <a href="/" class="text-sm font-medium text-muted hover:text-ink">← Home</a>
+      <p class="mt-8 text-sm font-medium uppercase tracking-widest text-accent">Analytics and data science</p>
       <h1 class="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">Analysis that changes the decision, not just the dashboard.</h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
         More than half a decade leading analytics and data science work at Accenture and BRIDGEi2i: forecasting, marketing science and ML in production, including for a Fortune 500 client. Ranked in the top 20% of data scientists in Accenture’s 2023 global assessment and BRIDGEi2i’s Ai2i Icon. MBA from BITSoM.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href={`mailto:${person.email}`} class="rounded-full bg-ink px-6 py-3 font-medium text-white hover:bg-accent transition-colors">Email me</a>
-        <a href={person.linkedin} class="rounded-full border border-line bg-white px-6 py-3 font-medium hover:border-ink transition-colors">LinkedIn</a>
+        <a href={person.linkedin} class="rounded-full bg-ink px-6 py-3 font-medium text-white hover:bg-accent transition-colors">Message me on LinkedIn</a>
         <a href={person.resumes.pm} class="rounded-full px-4 py-3 font-medium text-muted hover:text-ink">Resume (PDF) →</a>
       </div>
-      <p class="mt-5 text-sm text-muted">Email: <span class="select-all font-medium text-ink">{person.email}</span></p>
     </div>
   </section>
 

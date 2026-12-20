@@ -1,0 +1,29 @@
+---
+// One role on the home page: logo, title, dates, a few points and links to its case studies.
+import type { Role } from '../data/site';
+interface Props { role: Role; points: string[]; compact?: boolean }
+const { role: r, points, compact = false } = Astro.props;
+---
+<article data-reveal class="rounded-3xl border border-line bg-white p-6 sm:p-8">
+  <div class="flex items-start gap-4">
+    {r.logo
+      ? <img src={r.logo} alt={r.org} width="44" height="44" loading="lazy" class="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1.5" />
+      : <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-[11px] font-semibold text-muted" aria-hidden="true">{r.initials}</div>}
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <h3 class="text-lg font-semibold tracking-tight">{r.title}</h3>
+        <p class="shrink-0 text-sm text-muted">{r.dates}</p>
+      </div>
+      <p class="text-[15px] text-muted">{r.url ? <a class="link-underline" href={r.url}>{r.org}</a> : r.org} · {r.place}</p>
+    </div>
+  </div>
+  {!compact && r.context && <p class="mt-4 text-[15px] leading-relaxed text-slate-600">{r.context}</p>}
+  <ul class="mt-4 space-y-2 text-[15px] leading-relaxed [&_b]:font-semibold">
+    {points.map((p) => <li class="flex gap-2"><span class="text-accent" aria-hidden="true">–</span><span set:html={p} /></li>)}
+  </ul>
+  {r.caseStudies && r.caseStudies.length > 0 && (
+    <div class="mt-5 flex flex-wrap gap-2">
+      {r.caseStudies.map((c) => <a href={c.href} class="rounded-full bg-accent-soft px-3 py-1.5 text-sm font-medium text-accent hover:bg-indigo-100">Case study: {c.label} →</a>)}
+    </div>
+  )}
+</article>
