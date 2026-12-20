@@ -5,7 +5,7 @@ export const person = {
   shortName: 'Anirudh Nanduri',
   legalName: 'Nanduri Venkata Phani Sai Anirudh',
   pressName: 'Nanduri V P S Anirudh',
-  role: 'AI Product Manager',
+  role: 'AI and Product professional',
   current: { title: 'Founding AI Lead', org: 'KYFR', url: 'https://kyfr.ai' },
   linkedin: 'https://www.linkedin.com/in/anirudh-nanduri/',
   github: 'https://github.com/nandurianirudh',

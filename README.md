@@ -11,6 +11,7 @@ Personal portfolio of Anirudh Nanduri, built with [Astro](https://astro.build) a
 | Build case studies (one Markdown file each) | `src/pages/builds/*.md` |
 | Full experience timeline | `src/pages/experience.astro` |
 | Build screenshots | `public/img/builds/` |
+| Link preview cards (1200×630, shown when a link is shared) | `public/og.jpg` for every page; `ogImage` in a case study's front matter to use another card from `public/img/og/` |
 | Home page layout | `src/pages/index.astro` |
 | Analytics and data science page | `src/pages/analytics.astro` |
 | Resume PDFs | `public/resume/` |
@@ -41,6 +42,7 @@ The menu (Case studies, Builds, Experience, Awards, LinkedIn, Resume) is in `src
 - **No visitor tracking or analytics scripts.**
 - **Other forms of the name** (Anirudh Nanduri, Nanduri Anirudh) appear only in hidden search data: `alternateName` in `src/layouts/Base.astro`, the default meta description, and `llms.txt`. There is no visible line for them.
 - **To hide a build** without deleting it, set `hidden: true` on its entry in `builds` in `src/data/site.ts`.
+- **Link previews:** the home page title and sharing line come from `person.role` and `person.current` in `src/data/site.ts`. Call him an AI and Product professional, not an AI product manager. WhatsApp and LinkedIn keep an old preview for a few days after a change.
 - Rules for AI coding tools are in [`AGENTS.md`](AGENTS.md).
 
 ## Run locally

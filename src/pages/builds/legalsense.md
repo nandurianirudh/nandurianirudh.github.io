@@ -12,6 +12,8 @@ team: "Version 2: solo build"
 tags: [Multi-LLM council, LLM as judge, Python, FastAPI, React, TypeScript, Vercel]
 live: https://legalsense.nandurianirudh.com
 repo: https://github.com/nandurianirudh/legal_sense
+ogImage: /img/og/legalsense.jpg
+ogImageAlt: "LegalSense: contract review by an AI council"
 hero: /img/builds/legalsense-report.webp
 heroAlt: "LegalSense report: a risk gauge, the clauses to fix first and safer wording beside the original"
 metrics:

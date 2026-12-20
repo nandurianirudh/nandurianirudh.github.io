@@ -12,6 +12,7 @@ Rules for any AI coding tool working on this site. Read `README.md` first for wh
 - No em dashes in any text on the site.
 - Never expand the acronym KYFR. It has no public full form.
 - Describe the KYFR chatbot backlog, user stories and acceptance criteria as shared with the product team, never as sole ownership.
+- Describe the owner as an AI and Product professional, never as an AI product manager.
 - Do not publish internal figures or anything confidential from any employer or client.
 
 ## Content rules

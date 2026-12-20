@@ -30,7 +30,7 @@ const articleLd = {
   keywords: fm.tags.join(', '),
 };
 ---
-<Base title={`${fm.title} · ${person.name}`} description={fm.summary} jsonLd={articleLd} markdownAlt={mdPath}>
+<Base title={`${fm.title} · ${person.name}`} description={fm.summary} ogImage={fm.ogImage} ogImageAlt={fm.ogImageAlt} jsonLd={articleLd} markdownAlt={mdPath}>
   <article class="mx-auto max-w-3xl px-5 pt-12 pb-20">
     <a href={isBuild ? '/#builds' : '/#work'} class="text-sm font-medium text-muted hover:text-ink">← {isBuild ? 'Builds' : 'Case studies'}</a>
     <div class="mt-8 flex flex-wrap items-center gap-3">
